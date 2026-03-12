@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>لك يا سهيلة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital@1&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{background:#0a0005;color:#f5e6d3;font-family:'Amiri',serif;overflow-x:hidden;min-height:100vh;width:100%;}
+
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes pulse-glow{0%,100%{opacity:.7}50%{opacity:1;text-shadow:0 0 30px rgba(232,196,160,.5)}}
+@keyframes name-glow{0%,100%{text-shadow:0 0 40px rgba(232,180,120,.2)}50%{text-shadow:0 0 80px rgba(232,180,120,.5),0 0 120px rgba(200,120,80,.2)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,-3%)}50%{transform:translate(2%,2%)}75%{transform:translate(-1%,3%)}100%{transform:translate(3%,-1%)}}
+@keyframes shine{0%{left:-120%}60%,100%{left:160%}}
+@keyframes rise{0%{opacity:0;transform:translateY(25px) scale(.75)}18%{opacity:1;transform:translateY(0) scale(1)}72%{opacity:1;transform:translateY(-35px) scale(1)}100%{opacity:0;transform:translateY(-70px) scale(.9)}}
+@keyframes pring{0%{transform:translate(-50%,-50%) scale(.5);opacity:.7}100%{transform:translate(-50%,-50%) scale(3.2);opacity:0}}
+@keyframes finale-in{0%{opacity:0;transform:scale(.5) rotate(-4deg)}60%{transform:scale(1.06) rotate(1deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes nebula-drift{0%,100%{transform:scale(1) translate(0,0)}50%{transform:scale(1.05) translate(10px,-8px)}}
+@keyframes lightning-flash{0%,100%{opacity:0}5%,9%{opacity:1}7%{opacity:.4}15%{opacity:0}}
+@keyframes fog-appear{0%{opacity:0}100%{opacity:1}}
+@keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(18px);opacity:0}}
+@keyframes write-reveal{0%{opacity:0;filter:blur(6px)}100%{opacity:1;filter:blur(0px)}}
+@keyframes fog-breathe{0%,100%{opacity:.85}50%{opacity:.95}}
+@keyframes splash-up{0%{opacity:1;transform:scale(0) translateY(0)}50%{opacity:.8;transform:scale(1) translateY(-12px)}100%{opacity:0;transform:scale(.5) translateY(-20px)}}
+@keyframes rain-streak{0%{transform:translateY(-20px);opacity:0}10%{opacity:.7}90%{opacity:.4}100%{transform:translateY(110vh);opacity:0}}
+@keyframes condensation-run{0%{transform:scaleY(0);opacity:.9;transform-origin:top}100%{transform:scaleY(1);opacity:.3;transform-origin:top}}
+@keyframes heart-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.05)}}
+@keyframes scene4-sub-fade{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+
+/* ── OVERLAYS ─────────────────────── */
+#canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .5s steps(2) infinite;}
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at center,transparent 40%,rgba(5,0,10,.85) 100%);}
+
+/* ── START ───────────────────────── */
+#start-screen{position:fixed;inset:0;background:#0a0005;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1000;cursor:pointer;transition:opacity 1.5s ease;padding:2rem;}
+#start-screen.hidden{opacity:0;pointer-events:none;}
+.start-heart{font-size:clamp(2.5rem,8vw,3.5rem);margin-bottom:1.5rem;animation:heartbeat 1.5s ease-in-out infinite;}
+.start-title{font-size:clamp(1.8rem,6vw,4rem);color:#e8c4a0;letter-spacing:.1em;text-align:center;animation:pulse-glow 2s ease-in-out infinite;margin-bottom:1.5rem;}
+.start-sub{font-size:clamp(.9rem,3vw,1.1rem);color:#a07060;letter-spacing:.25em;font-family:'Playfair Display',serif;font-style:italic;animation:pulse-glow 2s ease-in-out infinite .5s;text-align:center;}
+
+/* ── SCENE 1 ─────────────────────── */
+#content{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:5vw 5vw 140px;opacity:0;transition:opacity 2s ease .5s;min-height:100vh;}
+#content.visible{opacity:1;}
+.film-strip{width:100%;max-width:760px;height:26px;background:repeating-linear-gradient(90deg,#1a0a0a 0,#1a0a0a 18px,#2a1a1a 18px,#2a1a1a 26px);border-top:2px solid #3a2020;border-bottom:2px solid #3a2020;display:flex;align-items:center;gap:12px;padding:0 8px;overflow:hidden;flex-shrink:0;}
+.film-strip.top{margin-bottom:3vh;}.film-strip.bot{margin-top:3vh;}
+.film-hole{width:14px;height:14px;border-radius:2px;background:#0a0005;border:1px solid #3a2020;flex-shrink:0;}
+.name-display{text-align:center;margin-bottom:3vh;width:100%;}
+.name-display h1{font-size:clamp(2.5rem,10vw,7rem);color:#e8c4a0;font-style:italic;letter-spacing:.05em;line-height:1;text-shadow:0 0 60px rgba(232,180,120,.3),0 2px 4px rgba(0,0,0,.8);animation:name-glow 3s ease-in-out infinite;}
+.subtitle{font-size:clamp(.75rem,2.5vw,1rem);color:#8a6050;letter-spacing:.4em;text-transform:uppercase;font-family:'Playfair Display',serif;margin-top:.4rem;}
+.letter-container{width:100%;max-width:700px;background:linear-gradient(135deg,rgba(30,10,15,.95),rgba(20,5,10,.98));border:1px solid rgba(180,120,80,.2);border-radius:2px;padding:clamp(1.5rem,4vw,3.5rem);box-shadow:0 0 60px rgba(180,80,60,.1),inset 0 0 30px rgba(0,0,0,.5);position:relative;overflow:hidden;}
+.letter-container::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#c89060,transparent);}
+.letter-container::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#c89060,transparent);}
+.corner{position:absolute;width:32px;height:32px;opacity:.4;}
+.corner.tl{top:8px;left:8px;border-top:1px solid #c89060;border-left:1px solid #c89060;}
+.corner.tr{top:8px;right:8px;border-top:1px solid #c89060;border-right:1px solid #c89060;}
+.corner.bl{bottom:8px;left:8px;border-bottom:1px solid #c89060;border-left:1px solid #c89060;}
+.corner.br{bottom:8px;right:8px;border-bottom:1px solid #c89060;border-right:1px solid #c89060;}
+.letter-text{font-size:clamp(.95rem,2.5vw,1.25rem);line-height:2.2;color:#e0d0c0;text-align:right;direction:rtl;min-height:3em;word-break:break-word;}
+.cursor{display:inline-block;width:2px;height:1.1em;background:#c89060;vertical-align:middle;animation:blink 1s step-end infinite;margin-right:2px;}
+.progress-bar{width:100%;max-width:700px;height:2px;background:rgba(180,120,80,.1);margin-top:1.5rem;border-radius:1px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,#8a4030,#c89060,#e8c4a0);width:0%;transition:width .3s ease;border-radius:1px;}
+.hearts-counter{text-align:center;margin-top:2vh;font-size:1.4rem;letter-spacing:.3em;color:#8a4040;animation:pulse-glow 2s ease-in-out infinite;}
+.final-message{text-align:center;margin-top:3vh;opacity:0;transition:opacity 2s ease;font-size:clamp(1.1rem,3.5vw,2rem);color:#e8c4a0;font-style:italic;text-shadow:0 0 30px rgba(232,196,160,.5);}
+.final-message.show{opacity:1;}
+.final-heart{font-size:clamp(2.5rem,8vw,5rem);display:block;margin-top:.8rem;animation:heartbeat 1.5s ease-in-out infinite;}
+
+/* ── BUTTON ──────────────────────── */
+#btn-wrap{position:fixed;bottom:0;left:0;right:0;z-index:100;display:flex;justify-content:center;padding:1rem 1rem 1.6rem;background:linear-gradient(transparent,rgba(10,0,5,.96) 35%);pointer-events:none;opacity:0;transition:opacity 1.5s ease;}
+#btn-wrap.show{opacity:1;pointer-events:all;}
+#next-btn{background:transparent;border:1px solid rgba(200,140,80,.5);color:#e8c4a0;font-family:'Amiri',serif;font-size:clamp(1.1rem,4vw,1.5rem);letter-spacing:.3em;padding:.9rem 3rem;border-radius:60px;cursor:pointer;position:relative;overflow:hidden;transition:box-shadow .4s,border-color .4s,transform .15s;min-width:200px;touch-action:manipulation;}
+#next-btn .shimmer{position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,220,160,.2),transparent);animation:shine 2.8s ease-in-out infinite;}
+#next-btn:hover,#next-btn:active{border-color:rgba(200,140,80,.9);box-shadow:0 0 35px rgba(200,120,70,.35);}
+#next-btn:active{transform:scale(.96);}
+
+/* ── SCENE 2: HEART ──────────────── */
+#scene2{position:fixed;inset:0;z-index:200;background:#020009;opacity:0;pointer-events:none;transition:opacity 1.8s ease;overflow:hidden;}
+#scene2.active{opacity:1;pointer-events:all;}
+#heart-canvas{position:absolute;inset:0;width:100%;height:100%;}
+#s2-name{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:clamp(3.5rem,12vw,9rem);color:rgba(240,180,150,.055);font-style:italic;pointer-events:none;user-select:none;z-index:2;animation:name-glow 4s ease-in-out infinite;white-space:nowrap;}
+.bubble{position:absolute;color:#f5ddd0;font-family:'Amiri',serif;font-size:clamp(.85rem,3vw,1.15rem);text-align:center;direction:rtl;pointer-events:none;opacity:0;text-shadow:0 0 18px rgba(220,100,80,.7),0 1px 3px rgba(0,0,0,.9);animation:rise 4.2s ease-out forwards;white-space:nowrap;z-index:5;}
+.pring{position:absolute;border-radius:50%;border:1.5px solid rgba(220,70,90,.35);pointer-events:none;z-index:3;animation:pring 2s ease-out forwards;}
+
+/* ── SCENE 3: COSMOS ─────────────── */
+#scene3{position:fixed;inset:0;z-index:300;background:#000005;opacity:0;pointer-events:none;transition:opacity 2s ease;overflow:hidden;}
+#scene3.active{opacity:1;pointer-events:all;}
+#cosmos-canvas{position:absolute;inset:0;width:100%;height:100%;}
+.nebula{position:absolute;border-radius:50%;filter:blur(60px);animation:nebula-drift 8s ease-in-out infinite;pointer-events:none;}
+#cosmos-caption{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);text-align:center;direction:rtl;pointer-events:none;opacity:0;transition:opacity 1.2s ease;width:90%;}
+#cosmos-caption .line1{font-size:clamp(1rem,3.5vw,1.4rem);color:rgba(200,220,255,.75);letter-spacing:.2em;font-family:'Playfair Display',serif;font-style:italic;}
+#cosmos-caption .line2{font-size:clamp(.8rem,2.5vw,1rem);color:rgba(150,170,220,.5);letter-spacing:.3em;margin-top:.5rem;}
+#cosmos-caption.show{opacity:1;}
+
+/* ════════════════════════════════════
+   SCENE 4: RAINSTORM WINDOW
+   ════════════════════════════════════ */
+#scene4{
+  position:fixed;inset:0;z-index:400;
+  background:#060810;
+  opacity:0;pointer-events:none;
+  transition:opacity 2s ease;
+  overflow:hidden;
+}
+#scene4.active{opacity:1;pointer-events:all;}
+
+/* Rain canvas sits at the back */
+#rain-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;}
+
+/* Storm sky gradient behind rain */
+#storm-sky{
+  position:absolute;inset:0;z-index:0;
+  background:linear-gradient(180deg,#050710 0%,#0a0d18 40%,#060810 100%);
+}
+
+/* Lightning overlay */
+#lightning{
+  position:absolute;inset:0;z-index:2;
+  background:rgba(180,200,255,0);
+  pointer-events:none;
+  transition:background .05s ease;
+}
+
+/* The window frame */
+#window-wrap{
+  position:absolute;
+  inset:0;
+  display:flex;align-items:center;justify-content:center;
+  z-index:3;
+  pointer-events:none;
+}
+#window-frame{
+  position:relative;
+  width:min(88vw,520px);
+  height:min(72vh,580px);
+  border:clamp(8px,2vw,16px) solid #1a1410;
+  border-radius:clamp(6px,1.5vw,12px);
+  box-shadow:
+    inset 0 0 30px rgba(0,0,0,.9),
+    0 0 60px rgba(0,0,0,.8),
+    0 8px 30px rgba(0,0,0,.7);
+  overflow:hidden;
+  background:#060810;
+}
+
+/* Window cross divider */
+#window-frame::before{
+  content:'';position:absolute;
+  top:0;left:50%;transform:translateX(-50%);
+  width:clamp(6px,1.5vw,10px);height:100%;
+  background:#1a1410;z-index:10;
+}
+#window-frame::after{
+  content:'';position:absolute;
+  left:0;top:50%;transform:translateY(-50%);
+  height:clamp(6px,1.5vw,10px);width:100%;
+  background:#1a1410;z-index:10;
+}
+
+/* Foggy glass effect — canvas covers the pane */
+#fog-canvas{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  z-index:5;
+}
+
+/* The writing on the fog — drawn via canvas, but we fade in
+   a text overlay for the final state */
+#window-text{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  z-index:6;pointer-events:none;
+  opacity:0;
+  gap:clamp(.4rem,1.5vh,.8rem);
+}
+.wt-line{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  color:rgba(220,235,255,0.0);
+  text-shadow:0 0 20px rgba(180,210,255,.6);
+  text-align:center;
+  opacity:0;
+  letter-spacing:.05em;
+  line-height:1.3;
+  /* simulates finger-drawn condensation text */
+  -webkit-text-stroke: 0px transparent;
+}
+.wt-line.l1{font-size:clamp(1.2rem,5vw,2.2rem);}
+.wt-line.l2{font-size:clamp(2rem,8vw,3.8rem);font-weight:600;}
+.wt-line.l3{font-size:clamp(1rem,4vw,1.8rem);}
+.wt-line.l4{font-size:clamp(.85rem,3vw,1.2rem);letter-spacing:.25em;font-style:italic;margin-top:.3rem;}
+
+/* condensation drip lines running down the glass */
+.drip-line{
+  position:absolute;top:0;
+  width:1px;
+  background:linear-gradient(180deg,transparent,rgba(180,210,255,.25),transparent);
+  animation:condensation-run 3s ease-out forwards;
+  z-index:4;
+}
+
+/* small heart that beats on the glass */
+#glass-heart{
+  position:absolute;
+  font-size:clamp(1.5rem,5vw,2.5rem);
+  bottom:12%;left:50%;transform:translateX(-50%);
+  z-index:7;opacity:0;
+  transition:opacity 1s ease;
+  animation:heart-float 2.5s ease-in-out infinite;
+  text-shadow:0 0 20px rgba(255,130,150,.6);
+}
+
+/* Splash words that appear when rain hits the ground */
+.splash-word{
+  position:absolute;bottom:0;
+  font-family:'Amiri',serif;
+  color:rgba(180,210,255,.8);
+  font-size:clamp(.7rem,2.5vw,.95rem);
+  pointer-events:none;
+  animation:splash-up 1.4s ease-out forwards;
+  white-space:nowrap;
+  text-shadow:0 0 8px rgba(150,190,255,.7);
+  z-index:8;
+}
+
+/* caption under the scene */
+#s4-caption{
+  position:absolute;
+  bottom:clamp(1rem,3vh,2rem);
+  left:50%;transform:translateX(-50%);
+  text-align:center;direction:rtl;
+  z-index:10;width:90%;pointer-events:none;
+  opacity:0;transition:opacity 1.2s ease;
+}
+#s4-caption.show{opacity:1;}
+.s4c1{font-size:clamp(1rem,3.5vw,1.35rem);color:rgba(180,210,255,.75);letter-spacing:.15em;font-family:'Playfair Display',serif;font-style:italic;}
+.s4c2{font-size:clamp(.8rem,2.5vw,.95rem);color:rgba(130,160,200,.5);letter-spacing:.25em;margin-top:.4rem;}
+
+/* ══════════════════════════════════
+   SCENE 5: DESERT SAND DUNES
+   ══════════════════════════════════ */
+@keyframes sand-drift{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes sun-pulse{0%,100%{box-shadow:0 0 80px 30px rgba(255,180,60,.25)}50%{box-shadow:0 0 120px 60px rgba(255,200,80,.4)}}
+@keyframes dune-shimmer{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes word-sand{0%{opacity:0;letter-spacing:1em;filter:blur(8px)}40%{opacity:1;letter-spacing:.1em;filter:blur(0)}80%{opacity:1;letter-spacing:.05em;filter:blur(0)}100%{opacity:0;letter-spacing:2em;filter:blur(6px)}}
+@keyframes particle-swirl{0%{transform:translate(0,0) scale(1);opacity:.8}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+#scene5{position:fixed;inset:0;z-index:410;background:linear-gradient(180deg,#1a0e04 0%,#3d1f08 30%,#6b3512 55%,#8b4513 70%,#c4830a 85%,#e8a020 100%);opacity:0;pointer-events:none;transition:opacity 2s ease;overflow:hidden;}
+#scene5.active{opacity:1;pointer-events:all;}
+#sand-canvas{position:absolute;inset:0;width:100%;height:100%;}
+#s5-sun{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:clamp(60px,14vw,110px);height:clamp(60px,14vw,110px);border-radius:50%;background:radial-gradient(circle,#fff8e0 0%,#ffd060 40%,#ff9020 70%,transparent 100%);animation:sun-pulse 3s ease-in-out infinite;z-index:2;}
+#s5-heatwave{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(255,180,60,.03) 41px);animation:dune-shimmer 2s ease-in-out infinite;}
+#s5-words{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);z-index:5;text-align:center;direction:rtl;width:90%;}
+.sand-word{font-family:'Amiri',serif;font-size:clamp(2rem,8vw,5rem);color:rgba(255,230,160,.9);text-shadow:0 0 40px rgba(255,160,40,.8),2px 2px 0 rgba(120,60,0,.4);letter-spacing:.1em;opacity:0;display:block;margin:.3rem 0;}
+.sand-word.show{animation:word-sand 5s ease forwards;}
+#s5-caption{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);text-align:center;direction:rtl;z-index:10;width:90%;opacity:0;transition:opacity 1.2s ease;}
+#s5-caption.show{opacity:1;}
+.s5c1{font-size:clamp(1rem,3.5vw,1.3rem);color:rgba(255,220,130,.8);letter-spacing:.2em;font-family:'Playfair Display',serif;font-style:italic;}
+.s5c2{font-size:clamp(.8rem,2.5vw,.95rem);color:rgba(200,160,80,.55);letter-spacing:.25em;margin-top:.4rem;}
+
+/* ══════════════════════════════════
+   SCENE 6: POLAROID WALL
+   ══════════════════════════════════ */
+@keyframes pin-drop{0%{transform:rotate(var(--rot)) translateY(-30px) scale(.8);opacity:0}60%{transform:rotate(var(--rot)) translateY(4px) scale(1.04)}100%{transform:rotate(var(--rot)) translateY(0) scale(1);opacity:1}}
+@keyframes polaroid-develop{0%{filter:brightness(3) saturate(0) blur(3px)}50%{filter:brightness(1.4) saturate(.5) blur(1px)}100%{filter:brightness(1) saturate(1) blur(0)}}
+@keyframes string-hang{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes bulb-flicker{0%,100%{opacity:.9}45%{opacity:.6}50%{opacity:1}90%{opacity:.75}}
+@keyframes tape-appear{0%{opacity:0;transform:scaleX(0)}100%{opacity:1;transform:scaleX(1)}}
+#scene6{position:fixed;inset:0;z-index:420;background:linear-gradient(160deg,#0d0a08 0%,#1a1208 50%,#0f0c07 100%);opacity:0;pointer-events:none;transition:opacity 2s ease;overflow:hidden;}
+#scene6.active{opacity:1;pointer-events:all;}
+#s6-wall{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,240,200,.015) 0,rgba(255,240,200,.015) 1px,transparent 1px,transparent 60px),repeating-linear-gradient(0deg,rgba(255,240,200,.015) 0,rgba(255,240,200,.015) 1px,transparent 1px,transparent 60px);}
+#s6-bulb{position:absolute;top:3%;left:50%;transform:translateX(-50%);font-size:clamp(1.5rem,4vw,2.5rem);z-index:3;animation:bulb-flicker 3s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(255,220,100,.6));}
+.s6-string{position:absolute;height:2px;background:linear-gradient(90deg,rgba(180,140,80,.3),rgba(180,140,80,.6),rgba(180,140,80,.3));transform-origin:left;z-index:2;}
+.polaroid{position:absolute;background:#faf6f0;padding:clamp(6px,1.5vw,12px) clamp(6px,1.5vw,12px) clamp(22px,5vw,36px);box-shadow:0 8px 25px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.4);z-index:4;opacity:0;cursor:default;}
+.polaroid-img{width:clamp(90px,20vw,150px);height:clamp(80px,18vw,130px);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+.polaroid-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.3rem;}
+.polaroid-caption{font-family:'Amiri',serif;font-size:clamp(.6rem,1.8vw,.85rem);color:#3a2a18;text-align:center;direction:rtl;margin-top:4px;line-height:1.3;padding:0 2px;}
+.tape-strip{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:40px;height:14px;background:rgba(255,240,180,.45);border-radius:2px;animation:tape-appear .4s ease forwards;}
+#s6-caption{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);text-align:center;direction:rtl;z-index:10;width:90%;opacity:0;transition:opacity 1.2s ease;}
+#s6-caption.show{opacity:1;}
+.s6c1{font-size:clamp(1rem,3.5vw,1.3rem);color:rgba(255,220,150,.75);letter-spacing:.15em;font-family:'Playfair Display',serif;font-style:italic;}
+.s6c2{font-size:clamp(.75rem,2.2vw,.9rem);color:rgba(200,170,100,.45);letter-spacing:.2em;margin-top:.35rem;}
+
+/* ══════════════════════════════════
+   SCENE 7: DEEP OCEAN
+   ══════════════════════════════════ */
+@keyframes jellyfish-float{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-18px) scaleY(.92)}}
+@keyframes jelly-pulse{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.12)}}
+@keyframes bubble-rise{0%{transform:translateY(0);opacity:.7}100%{transform:translateY(-120vh);opacity:0}}
+@keyframes bio-glow{0%,100%{opacity:.3;filter:blur(2px)}50%{opacity:1;filter:blur(0px)}}
+@keyframes deep-text-pulse{0%,100%{text-shadow:0 0 40px rgba(80,200,255,.4),0 0 80px rgba(40,160,220,.2)}50%{text-shadow:0 0 80px rgba(80,220,255,.8),0 0 140px rgba(40,180,255,.5),0 0 200px rgba(20,140,220,.3)}}
+@keyframes fish-swim{0%{transform:translateX(110vw) scaleX(-1)}100%{transform:translateX(-20vw) scaleX(-1)}}
+@keyframes fish-swim2{0%{transform:translateX(-20vw)}100%{transform:translateX(110vw)}}
+@keyframes ocean-caustic{0%,100%{opacity:.04}50%{opacity:.09}}
+#scene7{position:fixed;inset:0;z-index:430;background:radial-gradient(ellipse at 50% 30%,#001830 0%,#000d20 40%,#000508 100%);opacity:0;pointer-events:none;transition:opacity 2s ease;overflow:hidden;}
+#scene7.active{opacity:1;pointer-events:all;}
+#ocean-canvas{position:absolute;inset:0;width:100%;height:100%;}
+#s7-caustics{position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(40,160,255,.06) 40px,rgba(40,160,255,.06) 42px),repeating-linear-gradient(-45deg,transparent,transparent 38px,rgba(40,180,255,.04) 38px,rgba(40,180,255,.04) 40px);animation:ocean-caustic 4s ease-in-out infinite;}
+#s7-deep-text{position:absolute;bottom:20%;left:50%;transform:translateX(-50%);text-align:center;direction:rtl;z-index:5;width:90%;opacity:0;transition:opacity 2s ease;}
+#s7-deep-text.show{opacity:1;}
+.dt-line1{font-family:'Amiri',serif;font-size:clamp(1.4rem,5vw,3rem);color:rgba(80,220,255,.9);animation:deep-text-pulse 3s ease-in-out infinite;line-height:1.4;direction:rtl;}
+.dt-line2{font-family:'Playfair Display',serif;font-size:clamp(2rem,7vw,4.5rem);font-style:italic;color:rgba(120,235,255,.95);animation:deep-text-pulse 3s ease-in-out infinite .5s;margin-top:.4rem;}
+.dt-line3{font-family:'Amiri',serif;font-size:clamp(1rem,3.5vw,1.8rem);color:rgba(60,190,220,.7);animation:deep-text-pulse 3s ease-in-out infinite 1s;margin-top:.4rem;}
+.jellyfish{position:absolute;z-index:3;pointer-events:none;}
+.jelly-bell{border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 40% 35%,rgba(255,255,255,.35),rgba(180,100,255,.25) 50%,transparent 75%);}
+.jelly-tent{position:absolute;bottom:-60%;left:50%;transform:translateX(-50%);width:1px;height:60%;background:linear-gradient(180deg,rgba(200,150,255,.4),transparent);filter:blur(.5px);}
+.bio-dot{position:absolute;border-radius:50%;animation:bio-glow 2s ease-in-out infinite;}
+.ocean-bubble{position:absolute;border-radius:50%;border:1px solid rgba(100,200,255,.3);animation:bubble-rise linear forwards;}
+.swim-fish{position:absolute;font-size:clamp(1.2rem,3vw,2rem);z-index:4;animation-timing-function:linear;}
+#s7-caption{position:absolute;top:5%;left:50%;transform:translateX(-50%);text-align:center;direction:rtl;z-index:10;width:90%;opacity:0;transition:opacity 1.2s ease;}
+#s7-caption.show{opacity:1;}
+.s7c1{font-size:clamp(1rem,3.5vw,1.3rem);color:rgba(100,220,255,.75);letter-spacing:.2em;font-family:'Playfair Display',serif;font-style:italic;}
+.s7c2{font-size:clamp(.75rem,2.2vw,.9rem);color:rgba(60,170,200,.45);letter-spacing:.25em;margin-top:.4rem;}
+
+/* ══════════════════════════════════
+   SCENE 8: THE BOOK
+   ══════════════════════════════════ */
+@keyframes page-turn{0%{transform:perspective(1200px) rotateY(0deg);transform-origin:left}100%{transform:perspective(1200px) rotateY(-170deg);transform-origin:left}}
+@keyframes ink-write{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0% 0 0)}}
+@keyframes candle-flame{0%,100%{transform:scaleX(1) translateY(0);filter:blur(.5px)}25%{transform:scaleX(.88) translateY(-3px);filter:blur(1px)}75%{transform:scaleX(1.08) translateY(-1px);filter:blur(.5px)}}
+@keyframes wax-drip{0%{height:0;opacity:1}100%{height:18px;opacity:.7}}
+@keyframes flower-appear{0%{opacity:0;transform:scale(0) rotate(-20deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes seal-stamp{0%{transform:scale(2);opacity:0}40%{transform:scale(.92)}100%{transform:scale(1);opacity:1}}
+@keyframes paper-texture{0%,100%{opacity:.04}50%{opacity:.07}}
+#scene8{position:fixed;inset:0;z-index:440;background:linear-gradient(160deg,#0c0806 0%,#1a1208 50%,#0e0b06 100%);opacity:0;pointer-events:none;transition:opacity 2s ease;overflow:hidden;}
+#scene8.active{opacity:1;pointer-events:all;}
+#s8-candle-wrap{position:absolute;top:3%;right:8%;z-index:6;display:flex;flex-direction:column;align-items:center;}
+#s8-flame{width:clamp(14px,3vw,22px);height:clamp(28px,5vh,42px);background:radial-gradient(ellipse at 50% 80%,#fff8e0 0%,#ffd040 30%,#ff8020 60%,transparent 80%);border-radius:50% 50% 30% 30%;animation:candle-flame 1.2s ease-in-out infinite;filter:blur(.5px);}
+#s8-candle-body{width:clamp(18px,3.5vw,26px);height:clamp(60px,10vh,90px);background:linear-gradient(180deg,#f0e8d0,#d4c8a8,#b8aa80);border-radius:2px;}
+#s8-wax{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:60%;background:linear-gradient(180deg,rgba(240,220,160,.9),rgba(220,200,140,.7));border-radius:0 0 4px 4px;animation:wax-drip 3s ease-out forwards;}
+#s8-light{position:absolute;inset:0;background:radial-gradient(ellipse at 88% 5%,rgba(255,180,60,.12) 0%,rgba(255,140,40,.06) 20%,transparent 55%);pointer-events:none;z-index:1;}
+/* The book */
+#s8-book-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;}
+#s8-book{position:relative;width:min(90vw,580px);height:min(78vh,540px);display:flex;border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,.8),0 4px 15px rgba(0,0,0,.6);}
+/* Left page */
+#s8-left{flex:1;background:linear-gradient(105deg,#e8dcc8 0%,#f0e4ce 40%,#e4d8bc 100%);border-radius:3px 0 0 3px;position:relative;overflow:hidden;padding:clamp(1rem,3vw,1.8rem);}
+#s8-left::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 22px,rgba(120,80,40,.06) 22px,rgba(120,80,40,.06) 23px);pointer-events:none;}
+/* Book spine */
+#s8-spine{width:clamp(10px,2vw,18px);background:linear-gradient(90deg,#6b4020,#8b5a2a,#6b4020);box-shadow:inset -3px 0 6px rgba(0,0,0,.4),inset 3px 0 6px rgba(0,0,0,.3);}
+/* Right page — the love letter */
+#s8-right{flex:1;background:linear-gradient(105deg,#f2e6d0 0%,#faf0da 50%,#eedcbc 100%);border-radius:0 3px 3px 0;position:relative;overflow:hidden;padding:clamp(1rem,3vw,1.8rem);}
+#s8-right::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 22px,rgba(100,60,20,.05) 22px,rgba(100,60,20,.05) 23px);pointer-events:none;}
+/* Paper aging texture */
+.page-age{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 15% 85%,rgba(120,80,30,.08),transparent 60%),radial-gradient(ellipse at 85% 10%,rgba(100,60,20,.06),transparent 50%);pointer-events:none;z-index:1;}
+/* Left page content — decorative */
+.s8-ornament{font-size:clamp(2rem,5vw,3.5rem);color:rgba(100,60,20,.25);text-align:center;margin-bottom:.8rem;}
+.s8-verse{font-family:'Amiri',serif;font-size:clamp(.75rem,2vw,1rem);color:rgba(80,50,20,.55);text-align:center;direction:rtl;line-height:1.9;font-style:italic;}
+.s8-divider{width:60%;height:1px;background:linear-gradient(90deg,transparent,rgba(120,80,30,.3),transparent);margin:1rem auto;}
+.s8-flower{font-size:clamp(1.2rem,3vw,1.8rem);text-align:center;opacity:0;animation:flower-appear .8s ease forwards;}
+/* Right page — handwritten letter */
+#s8-date{font-family:'Playfair Display',serif;font-size:clamp(.65rem,1.8vw,.85rem);color:rgba(80,50,20,.5);font-style:italic;text-align:left;direction:ltr;margin-bottom:.6rem;opacity:0;transition:opacity 1s ease;}
+#s8-salutation{font-family:'Amiri',serif;font-size:clamp(1rem,2.5vw,1.35rem);color:rgba(100,50,20,.8);direction:rtl;text-align:right;margin-bottom:.5rem;opacity:0;transition:opacity 1s ease;}
+.s8-ink-line{font-family:'Amiri',serif;font-size:clamp(.8rem,2vw,1rem);color:rgba(60,35,12,.75);direction:rtl;text-align:right;line-height:1.85;margin-bottom:.2rem;opacity:0;transition:opacity .8s ease;overflow:hidden;white-space:nowrap;}
+.s8-ink-line.written{opacity:1;animation:ink-write 1.2s ease forwards;}
+#s8-signature{font-family:'Playfair Display',serif;font-size:clamp(1rem,2.8vw,1.5rem);color:rgba(100,40,20,.7);font-style:italic;text-align:left;direction:ltr;margin-top:.8rem;opacity:0;transition:opacity 1.2s ease;}
+#s8-seal{position:absolute;bottom:clamp(.8rem,2vh,1.5rem);left:clamp(.8rem,2vw,1.5rem);font-size:clamp(2rem,5vw,3rem);opacity:0;animation:seal-stamp .6s cubic-bezier(.34,1.56,.64,1) forwards;animation-play-state:paused;}
+#s8-pressed-flower{position:absolute;bottom:clamp(2.5rem,5vh,4rem);right:clamp(.8rem,2vw,1.5rem);font-size:clamp(1.5rem,4vw,2.5rem);opacity:0;transform:rotate(-25deg);transition:opacity 1s ease;}
+#s8-caption{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);text-align:center;direction:rtl;z-index:10;width:90%;opacity:0;transition:opacity 1.2s ease;}
+#s8-caption.show{opacity:1;}
+.s8c1{font-size:clamp(1rem,3.5vw,1.3rem);color:rgba(255,210,140,.75);letter-spacing:.15em;font-family:'Playfair Display',serif;font-style:italic;}
+.s8c2{font-size:clamp(.75rem,2.2vw,.9rem);color:rgba(200,160,90,.45);letter-spacing:.2em;margin-top:.35rem;}
+
+/* ── FINALE ──────────────────────── */
+#finale{position:fixed;inset:0;z-index:500;background:radial-gradient(ellipse at center,rgba(6,0,14,.98),#000);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 2s ease;text-align:center;direction:rtl;padding:2.5rem;gap:.6rem;}
+#finale.show{opacity:1;pointer-events:all;}
+.fin-cosmos{font-size:clamp(1.3rem,4vw,1.8rem);color:rgba(180,200,255,.7);letter-spacing:.12em;line-height:1.9;max-width:520px;}
+.fin-big{font-size:clamp(2rem,8vw,5rem);color:#f0b8b0;font-style:italic;text-shadow:0 0 60px rgba(240,140,120,.5);animation:name-glow 3s ease-in-out infinite;line-height:1.2;margin-top:.5rem;}
+.fin-hearts{font-size:clamp(2rem,6vw,3.5rem);animation:heartbeat 1.2s ease-in-out infinite;letter-spacing:.5em;margin-top:1rem;}
+.fin-iloveyou{font-size:clamp(2.5rem,10vw,6rem);background:linear-gradient(135deg,#ff8090,#ffb0c0,#ff6888);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:'Playfair Display',serif;font-style:italic;margin-top:1.5rem;opacity:0;filter:drop-shadow(0 0 30px rgba(255,120,140,.5));}
+.fin-iloveyou.pop{animation:finale-in 1.5s ease forwards;}
+</style>
+</head>
+<body>
+
+<div id="start-screen">
+  <div class="start-heart">💌</div>
+  <div class="start-title">يا سهيلة</div>
+  <div class="start-sub">اضغطي لتسمعي قلبي</div>
+</div>
+
+<canvas id="canvas"></canvas>
+<div id="grain"></div>
+<div id="vignette"></div>
+
+<!-- SCENE 1 -->
+<div id="content">
+  <div class="film-strip top" id="strip-top"></div>
+  <div class="name-display"><h1>سهيلة</h1><div class="subtitle">من القلب · بحب · بصدق</div></div>
+  <div class="letter-container">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="letter-text" id="letter-text"><span class="cursor"></span></div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+  <div class="hearts-counter">♥ ♥ ♥</div>
+  <div class="film-strip bot" id="strip-bot"></div>
+  <div class="final-message" id="final-msg">بحبك يا روحي<span class="final-heart">❤️</span></div>
+</div>
+
+<div id="btn-wrap">
+  <button id="next-btn" onclick="goScene2()">
+    <span class="shimmer"></span>✦ &nbsp; البعدو &nbsp; ✦
+  </button>
+</div>
+
+<!-- SCENE 2 -->
+<div id="scene2">
+  <canvas id="heart-canvas"></canvas>
+  <div id="s2-name">سهيلة</div>
+</div>
+
+<!-- SCENE 3: COSMOS -->
+<div id="scene3">
+  <div class="nebula" style="width:55vw;height:55vw;top:-10%;left:-10%;background:radial-gradient(circle,rgba(80,20,120,.35),transparent 70%);animation-delay:0s;"></div>
+  <div class="nebula" style="width:45vw;height:45vw;top:30%;right:-5%;background:radial-gradient(circle,rgba(150,20,80,.25),transparent 70%);animation-delay:3s;"></div>
+  <div class="nebula" style="width:50vw;height:50vw;bottom:-10%;left:20%;background:radial-gradient(circle,rgba(20,40,120,.3),transparent 70%);animation-delay:5s;"></div>
+  <canvas id="cosmos-canvas"></canvas>
+  <svg id="constellation-svg"></svg>
+  <div id="cosmos-caption">
+    <div class="line1" id="cap-line1"></div>
+    <div class="line2" id="cap-line2"></div>
+  </div>
+</div>
+
+<!-- SCENE 4: RAINSTORM WINDOW -->
+<div id="scene4">
+  <div id="storm-sky"></div>
+  <canvas id="rain-canvas"></canvas>
+  <div id="lightning"></div>
+
+  <div id="window-wrap">
+    <div id="window-frame">
+      <canvas id="fog-canvas"></canvas>
+      <div id="window-text">
+        <div class="wt-line l1" id="wt1">حتى المطر</div>
+        <div class="wt-line l2" id="wt2">Yusuf ❤ Suhaila</div>
+        <div class="wt-line l3" id="wt3">بيعرف</div>
+        <div class="wt-line l4" id="wt4">~ للأبد ~</div>
+      </div>
+      <div id="glass-heart">❤️</div>
+    </div>
+  </div>
+
+  <div id="s4-caption">
+    <div class="s4c1" id="s4c-main"></div>
+    <div class="s4c2" id="s4c-sub"></div>
+  </div>
+</div>
+
+<!-- SCENE 5: DESERT SAND DUNES -->
+<div id="scene5">
+  <canvas id="sand-canvas"></canvas>
+  <div id="s5-sun"></div>
+  <div id="s5-heatwave"></div>
+  <div id="s5-words">
+    <span class="sand-word" id="sw1">يوسف</span>
+    <span class="sand-word" id="sw2">❤</span>
+    <span class="sand-word" id="sw3">سهيلة</span>
+  </div>
+  <div id="s5-caption">
+    <div class="s5c1" id="s5c-main"></div>
+    <div class="s5c2" id="s5c-sub"></div>
+  </div>
+</div>
+
+<!-- SCENE 6: POLAROID WALL -->
+<div id="scene6">
+  <div id="s6-wall"></div>
+  <div id="s6-bulb">💡</div>
+  <div id="s6-caption">
+    <div class="s6c1" id="s6c-main"></div>
+    <div class="s6c2" id="s6c-sub"></div>
+  </div>
+</div>
+
+<!-- SCENE 7: DEEP OCEAN -->
+<div id="scene7">
+  <div id="s7-caustics"></div>
+  <canvas id="ocean-canvas"></canvas>
+  <div id="s7-deep-text">
+    <div class="dt-line1">في أعماق البحر</div>
+    <div class="dt-line2">يوسف ❤ سهيلة</div>
+    <div class="dt-line3">محفورة للأبد</div>
+  </div>
+  <div id="s7-caption">
+    <div class="s7c1" id="s7c-main"></div>
+    <div class="s7c2" id="s7c-sub"></div>
+  </div>
+</div>
+
+<!-- SCENE 8: THE BOOK -->
+<div id="scene8">
+  <div id="s8-light"></div>
+  <div id="s8-candle-wrap">
+    <div id="s8-flame"></div>
+    <div id="s8-candle-body"><div id="s8-wax"></div></div>
+  </div>
+  <div id="s8-book-wrap">
+    <div id="s8-book">
+      <!-- Left decorative page -->
+      <div id="s8-left">
+        <div class="page-age"></div>
+        <div class="s8-ornament">❧</div>
+        <div class="s8-verse" id="s8-verse">
+          قلبي كتاب<br>وكل صفحة فيه<br>بتحكي عنك
+        </div>
+        <div class="s8-divider"></div>
+        <div class="s8-verse" style="font-size:clamp(.65rem,1.8vw,.85rem);opacity:.7">
+          من أول سطر<br>لآخر كلمة
+        </div>
+        <div class="s8-divider"></div>
+        <div class="s8-flower" id="s8-f1" style="animation-delay:.5s">🌸</div>
+        <div class="s8-flower" id="s8-f2" style="animation-delay:1.2s;font-size:clamp(.8rem,2vw,1.2rem)">✿</div>
+      </div>
+      <div id="s8-spine"></div>
+      <!-- Right letter page -->
+      <div id="s8-right">
+        <div class="page-age"></div>
+        <div id="s8-date">Cairo, always &amp; forever</div>
+        <div id="s8-salutation">يا سهيلة الغالية،</div>
+        <div class="s8-ink-line" id="il1">لو الكلام بيتكتب</div>
+        <div class="s8-ink-line" id="il2">بحجم اللي في قلبي</div>
+        <div class="s8-ink-line" id="il3">ما كانش في ورق يكفي</div>
+        <div class="s8-ink-line" id="il4">بحبك من أعماقي</div>
+        <div class="s8-ink-line" id="il5">ومش قادر أتخيل</div>
+        <div class="s8-ink-line" id="il6">حياتي من غيرك</div>
+        <div id="s8-signature">Yusuf ❤</div>
+        <div id="s8-seal">🔴</div>
+        <div id="s8-pressed-flower">🌹</div>
+      </div>
+    </div>
+  </div>
+  <div id="s8-caption">
+    <div class="s8c1" id="s8c-main"></div>
+    <div class="s8c2" id="s8c-sub"></div>
+  </div>
+</div>
+
+<!-- FINALE -->
+<div id="finale">
+  <div class="fin-cosmos">كل حاجة في الكون<br>عارفه اننا بنحب بعض يا قلبي</div>
+  <div class="fin-big">سهيلة ❤️ يوسف</div>
+  <div class="fin-hearts">❤️ ❤️ ❤️</div>
+  <div class="fin-iloveyou" id="fin-iloveyou">I love you</div>
+</div>
+
+<script>
+/* ══════════════════════════
+   AUDIO
+══════════════════════════ */
+let AC = null;
+
+function initAudio() {
+  try {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    startAmbience();
+  } catch(e) {}
+}
+
+function startAmbience() {
+  if (!AC) return;
+  const chordSets = [[110,130.81,164.81],[87.31,110,130.81],[65.41,82.41,98],[98,123.47,146.83]];
+  let ci = 0, activePads = [];
+
+  function makePad(freq, vol) {
+    const o = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter();
+    o.type = 'sine'; o.frequency.value = freq; o.detune.value = (Math.random()-.5)*6;
+    f.type = 'lowpass'; f.frequency.value = 600;
+    g.gain.setValueAtTime(0.001, AC.currentTime);
+    o.connect(f); f.connect(g); g.connect(AC.destination); o.start();
+    g.gain.linearRampToValueAtTime(vol, AC.currentTime + 3);
+    return {o, g};
+  }
+  function changeChord() {
+    const now = AC.currentTime;
+    activePads.forEach(({o,g}) => { g.gain.linearRampToValueAtTime(0.001, now+2.5); o.stop(now+3); });
+    activePads = [];
+    chordSets[ci % chordSets.length].forEach((f,i) => activePads.push(makePad(f, 0.04-i*0.008)));
+    ci++;
+  }
+  changeChord(); setInterval(changeChord, 7000);
+
+  const pent = [523.25,587.33,659.25,783.99,880,783.99,659.25,587.33]; let mi = 0;
+  function bell() {
+    if (!AC) return;
+    const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'sine'; o.frequency.value = pent[mi++ % pent.length];
+    g.gain.setValueAtTime(0.001,t); g.gain.linearRampToValueAtTime(0.055,t+.01); g.gain.exponentialRampToValueAtTime(0.001,t+2.2);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+2.5);
+  }
+  setInterval(bell,1700); setTimeout(bell,400); setTimeout(bell,900);
+
+  // wind
+  const wb = AC.createBuffer(1, AC.sampleRate*4, AC.sampleRate), wd = wb.getChannelData(0);
+  for (let i=0;i<wd.length;i++) wd[i]=Math.random()*2-1;
+  const ws=AC.createBufferSource(), wf=AC.createBiquadFilter(), wg=AC.createGain();
+  ws.buffer=wb; ws.loop=true; wf.type='bandpass'; wf.frequency.value=250; wf.Q.value=0.4; wg.gain.value=0.007;
+  ws.connect(wf); wf.connect(wg); wg.connect(AC.destination); ws.start();
+
+  // heartbeat
+  function beat(t) {
+    [t,t+.15].forEach(bt => {
+      const o=AC.createOscillator(), g=AC.createGain();
+      o.type='sine'; o.frequency.setValueAtTime(62,bt); o.frequency.exponentialRampToValueAtTime(38,bt+.12);
+      g.gain.setValueAtTime(0.14,bt); g.gain.exponentialRampToValueAtTime(0.001,bt+.28);
+      o.connect(g); g.connect(AC.destination); o.start(bt); o.stop(bt+.35);
+    });
+  }
+  let ht = AC.currentTime + 0.8;
+  function schedHB() { if(!AC) return; beat(ht); ht+=1.25; setTimeout(schedHB,900); }
+  schedHB();
+}
+
+function playHBPulse() {
+  if (!AC) return;
+  const t = AC.currentTime;
+  [t,t+.14].forEach(bt => {
+    const o=AC.createOscillator(), g=AC.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(65,bt); o.frequency.exponentialRampToValueAtTime(38,bt+.12);
+    g.gain.setValueAtTime(0.2,bt); g.gain.exponentialRampToValueAtTime(0.001,bt+.3);
+    o.connect(g); g.connect(AC.destination); o.start(bt); o.stop(bt+.4);
+  });
+  setTimeout(()=>{
+    if(!AC) return;
+    const t2=AC.currentTime, o=AC.createOscillator(), g=AC.createGain();
+    o.type='sine'; o.frequency.value=880;
+    g.gain.setValueAtTime(0.04,t2); g.gain.exponentialRampToValueAtTime(0.001,t2+1);
+    o.connect(g); g.connect(AC.destination); o.start(t2); o.stop(t2+1.2);
+  }, 180);
+}
+
+function playArpeggio() {
+  if (!AC) return;
+  [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i) => {
+    const t=AC.currentTime+i*0.3, o=AC.createOscillator(), g=AC.createGain();
+    o.type='sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(0.001,t); g.gain.linearRampToValueAtTime(0.09,t+.02); g.gain.exponentialRampToValueAtTime(0.001,t+2.5);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+3);
+  });
+}
+
+function playCosmosNote(freq) {
+  if (!AC) return;
+  const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain();
+  o.type='sine'; o.frequency.value=freq;
+  g.gain.setValueAtTime(0.001,t); g.gain.linearRampToValueAtTime(0.08,t+.03); g.gain.exponentialRampToValueAtTime(0.001,t+2);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+2.5);
+}
+
+// Rain sound generator
+let rainGain = null;
+function startRainSound() {
+  if (!AC) return;
+  const bufLen = AC.sampleRate * 3;
+  const buf = AC.createBuffer(2, bufLen, AC.sampleRate);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = buf.getChannelData(ch);
+    for (let i = 0; i < bufLen; i++) d[i] = Math.random()*2-1;
+  }
+  const src = AC.createBufferSource(); src.buffer = buf; src.loop = true;
+  const hpf = AC.createBiquadFilter(); hpf.type='highpass'; hpf.frequency.value=2000;
+  const lpf = AC.createBiquadFilter(); lpf.type='lowpass'; lpf.frequency.value=8000;
+  rainGain = AC.createGain(); rainGain.gain.value = 0;
+  src.connect(hpf); hpf.connect(lpf); lpf.connect(rainGain); rainGain.connect(AC.destination);
+  src.start();
+  rainGain.gain.linearRampToValueAtTime(0.18, AC.currentTime + 2.5);
+}
+function stopRainSound() {
+  if (rainGain && AC) rainGain.gain.linearRampToValueAtTime(0, AC.currentTime + 2);
+}
+
+function playThunder() {
+  if (!AC) return;
+  const t = AC.currentTime;
+  const buf = AC.createBuffer(1, AC.sampleRate*2, AC.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i=0;i<d.length;i++) d[i] = (Math.random()*2-1) * Math.exp(-i/(AC.sampleRate*0.4));
+  const src = AC.createBufferSource(); src.buffer = buf;
+  const lpf = AC.createBiquadFilter(); lpf.type='lowpass'; lpf.frequency.value=200;
+  const g = AC.createGain(); g.gain.setValueAtTime(0.001,t); g.gain.linearRampToValueAtTime(0.7,t+0.05); g.gain.exponentialRampToValueAtTime(0.001,t+1.8);
+  src.connect(lpf); lpf.connect(g); g.connect(AC.destination); src.start(t); src.stop(t+2.5);
+}
+
+function playDropTone(freq) {
+  if (!AC) return;
+  const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq*0.5, t+0.15);
+  g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t+0.3);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+0.4);
+}
+
+/* ══════════════════════════
+   SCENE 1 PARTICLES
+══════════════════════════ */
+const cv=document.getElementById('canvas'), c=cv.getContext('2d');
+let W,H;
+function rsz(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+rsz(); window.addEventListener('resize',rsz);
+class Petal{
+  constructor(){this.reset(true);}
+  reset(i){this.x=Math.random()*W;this.y=i?Math.random()*H:-20;this.sz=Math.random()*5+2;this.sp=Math.random()*.8+.3;this.wx=(Math.random()-.5)*.5;this.rot=Math.random()*Math.PI*2;this.rs=(Math.random()-.5)*.03;this.op=Math.random()*.55+.2;this.col=`hsl(${Math.random()*30+330},60%,${Math.random()*20+50}%)`;this.wb=Math.random()*Math.PI*2;this.ws=Math.random()*.02;}
+  update(){this.y+=this.sp;this.wb+=this.ws;this.x+=this.wx+Math.sin(this.wb)*.5;this.rot+=this.rs;if(this.y>H+20)this.reset(false);}
+  draw(){c.save();c.translate(this.x,this.y);c.rotate(this.rot);c.globalAlpha=this.op;c.fillStyle=this.col;c.beginPath();c.ellipse(0,0,this.sz,this.sz*.5,0,0,Math.PI*2);c.fill();c.restore();}
+}
+class HrtPt{
+  constructor(){this.reset();}
+  reset(){this.x=Math.random()*W;this.y=Math.random()*H+H;this.sz=Math.random()*10+3;this.sp=Math.random()*1.5+.5;this.op=Math.random()*.3+.05;this.dr=(Math.random()-.5)*.8;}
+  update(){this.y-=this.sp;this.x+=this.dr;if(this.y<-20)this.reset();}
+  draw(){c.save();c.translate(this.x,this.y);c.globalAlpha=this.op;c.fillStyle='#c06060';c.font=`${this.sz}px serif`;c.textAlign='center';c.fillText('♥',0,0);c.restore();}
+}
+const pts=[];
+for(let i=0;i<50;i++)pts.push(new Petal());
+for(let i=0;i<15;i++)pts.push(new HrtPt());
+function loop1(){c.clearRect(0,0,W,H);pts.forEach(p=>{p.update();p.draw();});requestAnimationFrame(loop1);}
+loop1();
+function fillStrip(id){const el=document.getElementById(id);for(let i=0;i<40;i++){const d=document.createElement('div');d.className='film-hole';el.appendChild(d);}}
+fillStrip('strip-top');fillStrip('strip-bot');
+
+/* ══════════════════════════
+   TYPEWRITER
+══════════════════════════ */
+const TXT=`ازيك يا سهيلة
+
+انا اسف على كل حاجة زعلتك، انا عملتها في حياتي. انا اسف، ديما اسف على كل حاجه انا عملتها غلط. متزعليش مني يا سهيله.
+
+انا عمري ما تخيلت اننا نسيب بعض، ومش عايز كدا، ومش بفكر في كدا.
+
+انا بحبك يا سهيله، بحبك اوي. اي حاجه غلط عملتها يا ريت تسامحيني فيها. انا غلطان وبعتذرلك دلوقتي.
+
+ومقدرش اعيش من غيرك. انتي روحي وحياتي وكل حاجه حرفيا.
+
+انا عمري ما نسيتك وعمري ما حبيت غيرك من ساعه ما عرفتك. انتي الديما ماليا عيني، حتى واحنا مش في نفس المكان بردو بحبك وبخاف عليكي، وديما ببقي مطمن لما تكوني انتي معايا.
+
+ومش بزهق منك ابدا. ايوا ممكن اكون بارد ساعات ومستفز، بس والله منغير قصد. بيحصل بسبب حاجه حصلتلي في يومي بس مش منك، ولو زعلان منك حقول، واصلا حيبان عليا.
+
+انا اسف تاني يا سهيله. انا بحبك اوي ومش عايز نبعد تاني اكتر من كدا.
+
+لو دا كان زي درس ليا عشان اتعلموا، فانا اتعلمتوا اوي.
+
+وانا اسف تاني.
+
+وبحبك اوي يا روحي. ♥`;
+
+let charIdx=0, typing=false;
+const tEl=document.getElementById('letter-text'), prEl=document.getElementById('progress');
+const fMsg=document.getElementById('final-msg'), btnWrap=document.getElementById('btn-wrap');
+
+function type(){
+  if(!typing) return;
+  if(charIdx<=TXT.length){
+    tEl.innerHTML=TXT.slice(0,charIdx).replace(/\n/g,'<br>')+'<span class="cursor"></span>';
+    prEl.style.width=(charIdx/TXT.length*100)+'%';
+    charIdx++;
+    let d=42; const ch=TXT[charIdx-1];
+    if(ch==='.'||ch==='،'||ch==='\n') d=420;
+    else if(ch===' ') d=26;
+    setTimeout(type,d);
+  } else {
+    tEl.innerHTML=TXT.replace(/\n/g,'<br>');
+    playArpeggio();
+    setTimeout(()=>fMsg.classList.add('show'),1500);
+    setTimeout(()=>btnWrap.classList.add('show'),3500);
+  }
+}
+
+/* ══════════════════════════
+   SCENE 2 — BEATING HEART
+══════════════════════════ */
+const hcv=document.getElementById('heart-canvas'), hc=hcv.getContext('2d');
+let HW,HH,hPh=0,s2on=false,rIdx=0;
+function rsH(){HW=hcv.width=hcv.offsetWidth;HH=hcv.height=hcv.offsetHeight;}
+
+function hpt(t,sc,cx,cy){
+  const x=16*Math.pow(Math.sin(t),3);
+  const y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+  return{x:cx+x*sc,y:cy+y*sc};
+}
+
+function drawHeart(ts){
+  if(!s2on) return;
+  hc.clearRect(0,0,HW,HH);
+  const cx=HW/2, cy=HH/2, base=Math.min(HW,HH)/52;
+  hPh+=0.042;
+  const sc=base*(1+(Math.sin(hPh)*.5+Math.max(0,Math.sin(hPh*2-1.1))*.28)*.13);
+  [0.09,0.055,0.03].forEach((a,i)=>{
+    const gs=sc*(1.18+i*.28);
+    const g=hc.createRadialGradient(cx,cy-gs*3,gs*.4,cx,cy,gs*9);
+    g.addColorStop(0,`rgba(210,55,80,${a})`);g.addColorStop(1,'transparent');
+    hc.fillStyle=g;hc.beginPath();
+    for(let t=0;t<Math.PI*2;t+=.02){const p=hpt(t,gs,cx,cy);t<.02?hc.moveTo(p.x,p.y):hc.lineTo(p.x,p.y);}
+    hc.closePath();hc.fill();
+  });
+  const g2=hc.createRadialGradient(cx,cy-sc*4,sc*.5,cx,cy+sc*2,sc*12);
+  g2.addColorStop(0,'rgba(255,100,115,.88)');g2.addColorStop(.42,'rgba(205,38,68,.82)');g2.addColorStop(1,'rgba(115,8,38,.72)');
+  hc.save();hc.shadowColor='rgba(225,55,80,.6)';hc.shadowBlur=35;hc.fillStyle=g2;
+  hc.beginPath();for(let t=0;t<Math.PI*2;t+=.012){const p=hpt(t,sc,cx,cy);t<.012?hc.moveTo(p.x,p.y):hc.lineTo(p.x,p.y);}
+  hc.closePath();hc.fill();hc.restore();
+  for(let i=0;i<28;i++){const ang=(i/28)*Math.PI*2+ts*.00028,pr=sc*13.5*(1+Math.sin(ts*.0018+i)*.06),sx=cx+Math.cos(ang)*pr,sy=cy+Math.sin(ang)*pr*.72,alpha=.25+Math.sin(ts*.0025+i*1.4)*.22;hc.fillStyle=`rgba(245,205,185,${alpha})`;hc.beginPath();hc.arc(sx,sy,.7,0,Math.PI*2);hc.fill();}
+  for(let i=0;i<14;i++){const ang=(i/14)*Math.PI*2+ts*.00042*(i%2?1:-1),r=sc*(6+i%4*2.5),hx=cx+Math.cos(ang)*r,hy=cy+Math.sin(ang)*r*.8;hc.globalAlpha=.12+Math.sin(ts*.0035+i*2)*.09;hc.font=`${7+i%3*4}px serif`;hc.fillStyle='#ff7888';hc.textAlign='center';hc.fillText('♥',hx,hy);hc.globalAlpha=1;}
+  requestAnimationFrame(drawHeart);
+}
+
+const words=['بحبك','مش هسيبك','انتي روحي','بخاف عليكي','بفكر فيكي','انتي حياتي','بحبك اوي','مطمن معاكي','انتي كل حاجه','عمري ما نسيتك','بحبك من قلبي','انتي نجمتي','مش بزهق منك','انتي حياتي','بعيش عشانك','راح ارجعلك','بحبك يا روحي','مش هبعد','انتي الاهم','قلبي معاكي'];
+function spawnBubble(){
+  if(!s2on) return;
+  const w=words[rIdx%words.length];rIdx++;
+  const b=document.createElement('div');b.className='bubble';b.textContent=w;
+  const cx=window.innerWidth/2,cy=window.innerHeight/2;
+  const ang=Math.random()*Math.PI*2,r=Math.min(window.innerWidth,window.innerHeight)*(.12+Math.random()*.2);
+  b.style.left=(cx+Math.cos(ang)*r-60)+'px';b.style.top=(cy+Math.sin(ang)*r-14)+'px';
+  document.getElementById('scene2').appendChild(b);
+  setTimeout(()=>b.remove(),4600);
+}
+function spawnRing(){
+  if(!s2on) return;
+  const r=document.createElement('div');r.className='pring';
+  const sz=Math.min(90,Math.max(60,Math.min(window.innerWidth,window.innerHeight)*.12));
+  r.style.cssText=`width:${sz}px;height:${sz}px;left:50%;top:50%`;
+  document.getElementById('scene2').appendChild(r);
+  playHBPulse();
+  setTimeout(()=>r.remove(),2200);
+}
+
+function goScene2(){
+  btnWrap.style.transition='opacity .8s ease';btnWrap.style.opacity='0';btnWrap.style.pointerEvents='none';
+  const c1=document.getElementById('content');
+  c1.style.transition='opacity 1.3s ease';c1.style.opacity='0';c1.style.pointerEvents='none';
+  setTimeout(()=>{
+    const s2=document.getElementById('scene2');
+    s2.classList.add('active');s2on=true;
+    rsH();window.addEventListener('resize',rsH);
+    requestAnimationFrame(drawHeart);
+    spawnBubble();const bi=setInterval(spawnBubble,1500);
+    spawnRing();const ri=setInterval(spawnRing,1250);
+    setTimeout(()=>{
+      s2on=false;clearInterval(bi);clearInterval(ri);
+      playArpeggio();
+      setTimeout(goScene3,900);
+    },20000);
+  },1300);
+}
+
+/* ══════════════════════════
+   SCENE 3 — COSMOS
+══════════════════════════ */
+const ccv=document.getElementById('cosmos-canvas'), cc=ccv.getContext('2d');
+let CW,CH,s3on=false;
+function rsC(){CW=ccv.width=ccv.offsetWidth;CH=ccv.height=ccv.offsetHeight;}
+
+let bgStars=[];
+function initBgStars(){
+  bgStars=[];
+  for(let i=0;i<280;i++) bgStars.push({x:Math.random()*CW,y:Math.random()*CH,r:Math.random()*1.2+.2,phase:Math.random()*Math.PI*2,speed:Math.random()*.015+.005,hue:Math.random()>.8?200+Math.random()*60:0});
+}
+let shootStars=[];
+function spawnShoot(){if(!s3on) return;shootStars.push({x:Math.random()*CW*.7+CW*.15,y:Math.random()*CH*.4,vx:-(Math.random()*4+3),vy:Math.random()*3+2,life:1,len:Math.random()*80+40});}
+
+const constellations=[
+  {label:'يوسف',color:'#a0c4ff',noteFreq:523.25,
+   stars:[[.18,.28],[.26,.22],[.34,.18],[.42,.22],[.38,.32],[.30,.38],[.22,.42],[.46,.38],[.50,.30],[.54,.22]],
+   lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[3,7],[7,8],[8,9],[4,8]]},
+  {label:'سهيلة',color:'#ffb0c8',noteFreq:659.25,
+   stars:[[.50,.55],[.58,.48],[.66,.44],[.72,.50],[.70,.60],[.62,.65],[.54,.62],[.76,.68],[.80,.58],[.84,.50]],
+   lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[0,6],[3,8],[8,9],[7,8],[4,7]]},
+  {label:'❤️',color:'#ff8888',noteFreq:783.99,
+   stars:[[.48,.42],[.50,.38],[.52,.42],[.50,.47]],
+   lines:[[0,1],[1,2],[2,3],[3,0]]},
+];
+let starReveal=[],lineReveal=[],labelShown=[],s3startTime=0;
+
+function drawCosmos(ts){
+  if(!s3on) return;
+  cc.clearRect(0,0,CW,CH);
+  const elapsed=(ts-s3startTime)/1000;
+  bgStars.forEach(s=>{s.phase+=s.speed;const a=.2+Math.sin(s.phase)*.2;cc.fillStyle=s.hue?`hsla(${s.hue},70%,80%,${a})`:`rgba(220,220,255,${a})`;cc.beginPath();cc.arc(s.x,s.y,s.r,0,Math.PI*2);cc.fill();});
+  for(let i=shootStars.length-1;i>=0;i--){
+    const s=shootStars[i];
+    cc.save();const grad=cc.createLinearGradient(s.x,s.y,s.x-s.vx*s.len/5,s.y-s.vy*s.len/5);
+    grad.addColorStop(0,`rgba(255,255,255,${s.life*.9})`);grad.addColorStop(1,'transparent');
+    cc.strokeStyle=grad;cc.lineWidth=1.5;cc.beginPath();cc.moveTo(s.x,s.y);cc.lineTo(s.x-s.vx*s.len/5,s.y-s.vy*s.len/5);cc.stroke();cc.restore();
+    s.x+=s.vx;s.y+=s.vy;s.life-=.025;if(s.life<=0)shootStars.splice(i,1);
+  }
+  constellations.forEach((con,ci)=>{
+    if(!starReveal[ci]) return;
+    const vs=starReveal[ci],vl=lineReveal[ci]||0;
+    const [r,g,b]=[parseInt(con.color.slice(1,3),16),parseInt(con.color.slice(3,5),16),parseInt(con.color.slice(5,7),16)];
+    for(let li=0;li<vl&&li<con.lines.length;li++){
+      const [a,bx]=con.lines[li];if(a>=vs||bx>=vs) continue;
+      const ax=con.stars[a][0]*CW,ay=con.stars[a][1]*CH,bxx=con.stars[bx][0]*CW,by=con.stars[bx][1]*CH;
+      cc.save();cc.strokeStyle=`rgba(${r},${g},${b},0.4)`;cc.lineWidth=1;cc.shadowColor=con.color;cc.shadowBlur=6;
+      cc.beginPath();cc.moveTo(ax,ay);cc.lineTo(bxx,by);cc.stroke();cc.restore();
+    }
+    for(let si=0;si<vs&&si<con.stars.length;si++){
+      const [fx,fy]=con.stars[si],sx=fx*CW,sy=fy*CH,pulse=1+Math.sin(ts*.003+si*1.3+ci*5)*.2,starR=(ci===2?3:4)*pulse;
+      const grd=cc.createRadialGradient(sx,sy,0,sx,sy,starR*5);
+      grd.addColorStop(0,`rgba(${r},${g},${b},0.4)`);grd.addColorStop(1,'transparent');
+      cc.fillStyle=grd;cc.beginPath();cc.arc(sx,sy,starR*5,0,Math.PI*2);cc.fill();
+      cc.fillStyle=con.color;cc.shadowColor=con.color;cc.shadowBlur=15;
+      cc.beginPath();cc.arc(sx,sy,starR,0,Math.PI*2);cc.fill();cc.shadowBlur=0;
+      cc.save();cc.strokeStyle=`rgba(${r},${g},${b},0.6)`;cc.lineWidth=.8;const cl=starR*2.5;
+      cc.beginPath();cc.moveTo(sx-cl,sy);cc.lineTo(sx+cl,sy);cc.moveTo(sx,sy-cl);cc.lineTo(sx,sy+cl);cc.stroke();cc.restore();
+    }
+    if(vs>=con.stars.length&&con.label!=='❤️'){
+      const avgX=con.stars.reduce((s,p)=>s+p[0],0)/con.stars.length*CW;
+      const minY=Math.min(...con.stars.map(p=>p[1]))*CH;
+      cc.save();cc.globalAlpha=Math.min(1,(elapsed-(ci*5+4))*.5);cc.fillStyle=con.color;cc.shadowColor=con.color;cc.shadowBlur=20;
+      cc.font=`bold ${Math.min(CW*.05,28)}px Amiri`;cc.textAlign='center';cc.direction='rtl';
+      cc.fillText(con.label,avgX,minY-18);cc.restore();
+    }
+  });
+  requestAnimationFrame(drawCosmos);
+}
+
+function startConstellationSequence(){
+  starReveal=[0,0,0];lineReveal=[0,0,0];labelShown=[false,false,false];
+  const captions=document.getElementById('cosmos-caption');
+  const line1=document.getElementById('cap-line1'),line2=document.getElementById('cap-line2');
+  setTimeout(()=>{line1.textContent='✦ منذ بداية الكون ✦';line2.textContent='أسماؤكم كانت مكتوبة في النجوم';captions.classList.add('show');},1500);
+  let t=1000;
+  constellations[0].stars.forEach((_,si)=>{setTimeout(()=>{starReveal[0]=si+1;playCosmosNote(constellations[0].noteFreq*(1+si*.05));},t);t+=260;});
+  constellations[0].lines.forEach((_,li)=>{setTimeout(()=>{lineReveal[0]=li+1;},t);t+=120;});
+  t+=600;
+  constellations[1].stars.forEach((_,si)=>{setTimeout(()=>{starReveal[1]=si+1;playCosmosNote(constellations[1].noteFreq*(1+si*.04));},t);t+=260;});
+  constellations[1].lines.forEach((_,li)=>{setTimeout(()=>{lineReveal[1]=li+1;},t);t+=120;});
+  t+=500;
+  constellations[2].stars.forEach((_,si)=>{setTimeout(()=>{starReveal[2]=si+1;playCosmosNote(880);},t);t+=200;});
+  constellations[2].lines.forEach((_,li)=>{setTimeout(()=>{lineReveal[2]=li+1;},t);t+=100;});
+  setTimeout(()=>{captions.classList.remove('show');setTimeout(()=>{line1.textContent='يوسف و سهيلة';line2.textContent='~ مكتوبين في السماء من الأزل ~';captions.classList.add('show');},800);},t-500);
+  const shootInt=setInterval(()=>{if(s3on)spawnShoot();},2200);
+  setTimeout(()=>{
+    clearInterval(shootInt);s3on=false;playArpeggio();
+    const s3=document.getElementById('scene3');
+    s3.style.transition='opacity 1.5s ease';s3.style.opacity='0';
+    captions.classList.remove('show');
+    setTimeout(()=>{s3.style.display='none';goScene4();},1600);
+  },t+4000);
+}
+
+function goScene3(){
+  const s2=document.getElementById('scene2');
+  s2.style.transition='opacity 1.2s ease';s2.style.opacity='0';
+  setTimeout(()=>s2.style.display='none',1300);
+  const s3=document.getElementById('scene3');
+  s3.classList.add('active');s3on=true;
+  rsC();window.addEventListener('resize',rsC);initBgStars();
+  setTimeout(()=>{
+    s3startTime=performance.now();
+    requestAnimationFrame(ts=>{s3startTime=ts;drawCosmos(ts);});
+    startConstellationSequence();
+  },800);
+}
+
+/* ══════════════════════════
+   SCENE 4 — RAINSTORM WINDOW
+   
+   A stormy night. Heavy rain streaks down 
+   the screen. Lightning flashes illuminate 
+   the sky. A foggy window sits in the middle 
+   — covered in condensation. Then slowly, as 
+   if drawn by a finger, the fog clears and 
+   reveals: "Yusuf ❤ Suhaila" written on the 
+   glass. Drips run down. A tiny heart pulses.
+   Rain splashes carry little Arabic words.
+══════════════════════════ */
+const rcv=document.getElementById('rain-canvas'), rc=rcv.getContext('2d');
+const fcv=document.getElementById('fog-canvas'), fc=fcv.getContext('2d');
+let RW,RH, FW,FH;
+let s4on=false;
+let rainDrops=[], fogOpacity=0, fogRevealProgress=0;
+
+function rsR(){
+  RW=rcv.width=rcv.offsetWidth; RH=rcv.height=rcv.offsetHeight;
+  FW=fcv.width=fcv.offsetWidth; FH=fcv.height=fcv.offsetHeight;
+}
+
+// Individual raindrop
+class RainDrop {
+  constructor(){this.reset();}
+  reset(){
+    this.x=Math.random()*RW;
+    this.y=Math.random()*RH-RH;
+    this.len=Math.random()*22+10;
+    this.speed=Math.random()*8+10;
+    this.opacity=Math.random()*.45+.15;
+    this.wind=Math.random()*1.5+0.5;
+    this.thickness=Math.random()*.8+.3;
+  }
+  update(){
+    this.y+=this.speed; this.x+=this.wind;
+    if(this.y>RH+30) this.reset();
+  }
+  draw(){
+    rc.save();
+    rc.strokeStyle=`rgba(160,185,220,${this.opacity})`;
+    rc.lineWidth=this.thickness;
+    rc.lineCap='round';
+    rc.beginPath();
+    rc.moveTo(this.x,this.y);
+    rc.lineTo(this.x+this.wind*2,this.y+this.len);
+    rc.stroke();
+    rc.restore();
+  }
+}
+
+// Splash word when drop hits "ground" level
+const splashWords=['سهيلة','بحبك','روحي','حياتي','قلبي','نجمتي','يوسف','معاكي'];
+let splashIdx=0;
+function spawnSplash(){
+  if(!s4on) return;
+  const s=document.createElement('div');
+  s.className='splash-word';
+  s.textContent=splashWords[splashIdx++%splashWords.length];
+  s.style.left=(10+Math.random()*80)+'%';
+  s.style.bottom=(Math.random()*8+2)+'%';
+  document.getElementById('scene4').appendChild(s);
+  playDropTone(400+Math.random()*300);
+  setTimeout(()=>s.remove(),1500);
+}
+
+// Lightning flash
+function triggerLightning(){
+  if(!s4on) return;
+  const l=document.getElementById('lightning');
+  l.style.background='rgba(200,220,255,0.35)';
+  setTimeout(()=>{l.style.background='rgba(180,200,255,0.15)';},80);
+  setTimeout(()=>{l.style.background='rgba(200,220,255,0.28)';},140);
+  setTimeout(()=>{l.style.background='rgba(180,200,255,0)';},280);
+  playThunder();
+}
+
+// Fog canvas — draw condensation layer then slowly erase it in the center to "reveal" writing
+function drawFog(reveal){
+  fc.clearRect(0,0,FW,FH);
+
+  // Full fog base — like breath on cold glass
+  const fogGrad=fc.createRadialGradient(FW*.5,FH*.5,FH*.05,FW*.5,FH*.5,FH*.75);
+  fogGrad.addColorStop(0,`rgba(160,175,200,${0.88-reveal*0.72})`);
+  fogGrad.addColorStop(.5,`rgba(140,158,185,${0.82-reveal*0.55})`);
+  fogGrad.addColorStop(1,`rgba(100,115,140,${0.75-reveal*0.4})`);
+  fc.fillStyle=fogGrad;
+  fc.fillRect(0,0,FW,FH);
+
+  // Condensation texture — tiny random droplets on glass
+  if(reveal < 0.9){
+    for(let i=0;i<180;i++){
+      const dx=Math.random()*FW, dy=Math.random()*FH;
+      const dr=Math.random()*3+1;
+      fc.fillStyle=`rgba(200,215,235,${Math.random()*.12*(1-reveal*.8)})`;
+      fc.beginPath(); fc.arc(dx,dy,dr,0,Math.PI*2); fc.fill();
+    }
+  }
+
+  // Vertical drip streaks running down glass
+  if(reveal < 0.7){
+    for(let i=0;i<12;i++){
+      const dx=10+i*((FW-20)/11);
+      const dh=(Math.random()*FH*.4+FH*.1)*(1-reveal);
+      const dy=Math.random()*FH*.3;
+      const dripGrad=fc.createLinearGradient(dx,dy,dx,dy+dh);
+      dripGrad.addColorStop(0,'transparent');
+      dripGrad.addColorStop(.3,`rgba(180,200,225,${.18*(1-reveal)})`);
+      dripGrad.addColorStop(1,'transparent');
+      fc.fillStyle=dripGrad;
+      fc.fillRect(dx-1,dy,2,dh);
+    }
+  }
+
+  // Circular "wiped" area where text shows through — grows with reveal
+  if(reveal > 0.05){
+    const wipeR = FH * 0.32 * Math.min(1, reveal * 1.5);
+    const clearGrad=fc.createRadialGradient(FW*.5,FH*.45,0,FW*.5,FH*.45,wipeR);
+    clearGrad.addColorStop(0,'rgba(0,0,0,1)'); // fully transparent window
+    clearGrad.addColorStop(.6,'rgba(0,0,0,.7)');
+    clearGrad.addColorStop(1,'rgba(0,0,0,0)');
+    fc.save();
+    fc.globalCompositeOperation='destination-out';
+    fc.fillStyle=clearGrad;
+    fc.beginPath();
+    fc.ellipse(FW*.5,FH*.45,wipeR,wipeR*.75,0,0,Math.PI*2);
+    fc.fill();
+    fc.restore();
+  }
+}
+
+// Reveal text lines one by one as fog clears
+function revealWindowText(progress){
+  const lines=['wt1','wt2','wt3','wt4'];
+  const thresholds=[0.3, 0.5, 0.72, 0.88];
+  lines.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(progress>=thresholds[i]){
+      const alpha=Math.min(1,(progress-thresholds[i])/(0.2));
+      const blur=Math.max(0,(1-alpha)*8);
+      el.style.opacity=alpha;
+      el.style.filter=`blur(${blur}px)`;
+      el.style.color=`rgba(220,235,255,${alpha*.9})`;
+      el.style.textShadow=`0 0 ${20*alpha}px rgba(160,200,255,${alpha*.7}), 0 2px 4px rgba(0,0,0,.8)`;
+    }
+  });
+  const wtWrap=document.getElementById('window-text');
+  if(progress>0.25) wtWrap.style.opacity='1';
+}
+
+let rainAnimFrame=null;
+function drawRain(){
+  if(!s4on) return;
+  rc.clearRect(0,0,RW,RH);
+
+  // Distant street-light glow at bottom
+  const streetGlow=rc.createRadialGradient(RW*.5,RH,0,RW*.5,RH,RH*.6);
+  streetGlow.addColorStop(0,'rgba(80,90,60,.06)');
+  streetGlow.addColorStop(1,'transparent');
+  rc.fillStyle=streetGlow;
+  rc.fillRect(0,0,RW,RH);
+
+  rainDrops.forEach(d=>{d.update();d.draw();});
+
+  rainAnimFrame=requestAnimationFrame(drawRain);
+}
+
+function runScene4(){
+  // Init
+  rsR(); window.addEventListener('resize',rsR);
+  for(let i=0;i<200;i++) rainDrops.push(new RainDrop());
+  s4on=true;
+
+  // Start rain visuals & sound
+  drawRain();
+  startRainSound();
+
+  // Initial fog draw (fully fogged)
+  drawFog(0);
+
+  // Caption 1 - after 1.5s
+  setTimeout(()=>{
+    document.getElementById('s4c-main').textContent='حتى المطر بيحفظ الاسم';
+    document.getElementById('s4c-sub').textContent='~ في كل قطرة بتوقع ~';
+    document.getElementById('s4-caption').classList.add('show');
+  },1500);
+
+  // First lightning after 2s
+  setTimeout(triggerLightning, 2000);
+  setTimeout(triggerLightning, 5500);
+  setTimeout(triggerLightning, 11000);
+
+  // Splash words start after 2s
+  setTimeout(()=>{
+    const splashInt=setInterval(()=>{if(s4on)spawnSplash();},900);
+    setTimeout(()=>clearInterval(splashInt),30000);
+  },2000);
+
+  // Start fog reveal at 4s — slowly over 8 seconds
+  let fogReveal=0;
+  const fogInterval=setInterval(()=>{
+    if(!s4on){clearInterval(fogInterval);return;}
+    fogReveal=Math.min(1,fogReveal+0.008);
+    drawFog(fogReveal);
+    revealWindowText(fogReveal);
+    // When text is basically visible, show the glass heart
+    if(fogReveal>0.75){
+      const gh=document.getElementById('glass-heart');
+      gh.style.opacity=String(Math.min(1,(fogReveal-0.75)*4));
+    }
+    if(fogReveal>=1) clearInterval(fogInterval);
+  },80);
+
+  // Lightning + caption change after writing is fully revealed
+  setTimeout(()=>{
+    triggerLightning();
+    document.getElementById('s4-caption').classList.remove('show');
+    setTimeout(()=>{
+      document.getElementById('s4c-main').textContent='وفي كل نافذة مبللة بالمطر';
+      document.getElementById('s4c-sub').textContent='بيكتب قلبي اسمك';
+      document.getElementById('s4-caption').classList.add('show');
+    },900);
+  },14000);
+
+  // Go to finale after 20 seconds
+  setTimeout(()=>{
+    s4on=false;
+    stopRainSound();
+    clearInterval(fogInterval);
+    if(rainAnimFrame) cancelAnimationFrame(rainAnimFrame);
+    playArpeggio();
+    const s4=document.getElementById('scene4');
+    document.getElementById('s4-caption').classList.remove('show');
+    s4.style.transition='opacity 1.8s ease';
+    s4.style.opacity='0';
+    setTimeout(()=>{s4.style.display='none';goScene5();},1900);
+  },20000);
+}
+
+function goScene4(){
+  const s4=document.getElementById('scene4');
+  s4.classList.add('active');
+  setTimeout(runScene4,600);
+}
+
+/* ══════════════════════════════════════
+   SCENE 5 — DESERT SAND DUNES AT SUNSET
+   The wind blows rivers of sand particles
+   across blazing dunes. The sand swirls and
+   sculpts itself into "يوسف ❤ سهيلة" before
+   the wind scatters it all away again.
+══════════════════════════════════════ */
+const scv=document.getElementById('sand-canvas'), sc2=scv.getContext('2d');
+let SW,SH,s5on=false;
+function rsS(){SW=scv.width=scv.offsetWidth;SH=scv.height=scv.offsetHeight;}
+
+// Sand particle system
+class SandParticle {
+  constructor(init){
+    this.x = Math.random()*SW;
+    this.y = init ? Math.random()*SH : -5;
+    this.size = Math.random()*2.5+.5;
+    this.speedX = Math.random()*3+1.5;
+    this.speedY = Math.random()*.8-.1;
+    this.opacity = Math.random()*.6+.2;
+    this.hue = Math.random()*20+20; // golden sand tones
+  }
+  update(){ this.x+=this.speedX; this.y+=this.speedY; if(this.x>SW+10) { this.x=-5; this.y=Math.random()*SH; } }
+  draw(){
+    sc2.fillStyle=`hsla(${this.hue},70%,${55+Math.random()*15}%,${this.opacity})`;
+    sc2.beginPath(); sc2.arc(this.x,this.y,this.size,0,Math.PI*2); sc2.fill();
+  }
+}
+
+// Dune curve drawing
+function drawDunes(time){
+  // Sky gradient
+  const sky=sc2.createLinearGradient(0,0,0,SH);
+  sky.addColorStop(0,'#1a0a02'); sky.addColorStop(.35,'#4a1f05');
+  sky.addColorStop(.6,'#8b3d08'); sky.addColorStop(.8,'#c4680a'); sky.addColorStop(1,'#e8950a');
+  sc2.fillStyle=sky; sc2.fillRect(0,0,SW,SH);
+
+  // Distant dunes (layers)
+  const duneColors=['#7a3a0a','#9b4e10','#b86018','#d07820'];
+  [.75,.8,.88,.95].forEach((yFrac,i)=>{
+    const y=SH*yFrac;
+    const wave=Math.sin(time*.0004+i)*8;
+    const dg=sc2.createLinearGradient(0,y,0,SH);
+    dg.addColorStop(0,duneColors[i]); dg.addColorStop(1,duneColors[Math.min(i+1,3)]);
+    sc2.fillStyle=dg; sc2.beginPath(); sc2.moveTo(0,SH);
+    for(let x=0;x<=SW;x+=8){
+      const dy=Math.sin(x*.008+time*.0003+i*1.2)*22*(.5+i*.3)+wave;
+      sc2.lineTo(x,y+dy);
+    }
+    sc2.lineTo(SW,SH); sc2.closePath(); sc2.fill();
+    // Dune highlight
+    sc2.save(); sc2.globalAlpha=.12;
+    sc2.strokeStyle='rgba(255,220,140,.5)'; sc2.lineWidth=1.5;
+    sc2.beginPath();
+    for(let x=0;x<=SW;x+=8){
+      const dy=Math.sin(x*.008+time*.0003+i*1.2)*22*(.5+i*.3)+wave;
+      x===0?sc2.moveTo(x,y+dy):sc2.lineTo(x,y+dy);
+    }
+    sc2.stroke(); sc2.restore();
+  });
+
+  // Heat haze shimmer at horizon
+  sc2.save(); sc2.globalAlpha=.06;
+  for(let i=0;i<6;i++){
+    const hy=SH*.55+i*8+Math.sin(time*.002+i)*5;
+    sc2.fillStyle='rgba(255,200,100,.4)';
+    sc2.fillRect(0,hy,SW,2);
+  }
+  sc2.restore();
+}
+
+let sandParticles=[], sandAF=null, s5startTime=0;
+function animateSand(ts){
+  if(!s5on) return;
+  sc2.clearRect(0,0,SW,SH);
+  drawDunes(ts);
+  sandParticles.forEach(p=>{ p.update(); p.draw(); });
+  sandAF=requestAnimationFrame(animateSand);
+}
+
+function playSandNote(freq){
+  if(!AC) return;
+  const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain();
+  o.type='triangle'; o.frequency.value=freq;
+  g.gain.setValueAtTime(0.001,t); g.gain.linearRampToValueAtTime(0.06,t+.05); g.gain.exponentialRampToValueAtTime(0.001,t+1.5);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+2);
+}
+
+function startSandWind(){
+  if(!AC) return;
+  const buf=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  const src=AC.createBufferSource(), hpf=AC.createBiquadFilter(), lpf=AC.createBiquadFilter(), g=AC.createGain();
+  src.buffer=buf; src.loop=true;
+  hpf.type='highpass'; hpf.frequency.value=500;
+  lpf.type='lowpass'; lpf.frequency.value=3000;
+  g.gain.value=0.09;
+  src.connect(hpf); hpf.connect(lpf); lpf.connect(g); g.connect(AC.destination); src.start();
+  setTimeout(()=>{ if(g) g.gain.linearRampToValueAtTime(0,AC.currentTime+2); },19000);
+}
+
+function runScene5(){
+  rsS(); window.addEventListener('resize',rsS);
+  for(let i=0;i<350;i++) sandParticles.push(new SandParticle(true));
+  s5on=true; startSandWind();
+  requestAnimationFrame(ts=>{ s5startTime=ts; animateSand(ts); });
+
+  // Caption
+  setTimeout(()=>{
+    document.getElementById('s5c-main').textContent='حتى الرمال في الصحراء';
+    document.getElementById('s5c-sub').textContent='~ بتشكّل اسمك مع كل نسمة ~';
+    document.getElementById('s5-caption').classList.add('show');
+  },1500);
+
+  // Sand musical notes
+  [523,659,784,659,523].forEach((f,i)=>setTimeout(()=>playSandNote(f),2000+i*600));
+
+  // Show words one by one with glow — sculpted from sand
+  setTimeout(()=>{ document.getElementById('sw1').classList.add('show'); playSandNote(659.25); },4000);
+  setTimeout(()=>{ document.getElementById('sw2').classList.add('show'); playSandNote(880); },6500);
+  setTimeout(()=>{ document.getElementById('sw3').classList.add('show'); playSandNote(783.99); },9000);
+
+  // Change caption
+  setTimeout(()=>{
+    document.getElementById('s5-caption').classList.remove('show');
+    setTimeout(()=>{
+      document.getElementById('s5c-main').textContent='الريح بتكتب اسمك';
+      document.getElementById('s5c-sub').textContent='في كل ذرة رمل';
+      document.getElementById('s5-caption').classList.add('show');
+    },800);
+  },12000);
+
+  // Transition
+  setTimeout(()=>{
+    s5on=false; if(sandAF) cancelAnimationFrame(sandAF);
+    playArpeggio();
+    const s5=document.getElementById('scene5');
+    document.getElementById('s5-caption').classList.remove('show');
+    s5.style.transition='opacity 1.8s ease'; s5.style.opacity='0';
+    setTimeout(()=>{ s5.style.display='none'; goScene6(); },1900);
+  },20000);
+}
+
+function goScene5(){
+  document.getElementById('scene5').classList.add('active');
+  setTimeout(runScene5,600);
+}
+
+/* ══════════════════════════════════════
+   SCENE 6 — THE POLAROID WALL
+   A darkroom. A warm bulb flickers on. One
+   by one, Polaroid photos are pinned to a 
+   string. Each one develops — blurry white
+   to warm colour — revealing a different
+   love moment or message inside.
+══════════════════════════════════════ */
+const polaroidData=[
+  {bg:'linear-gradient(135deg,#2a1a10,#3d2815)',emoji:'🌙',text:'في الليل بفكر فيكي',color:'#f0c890'},
+  {bg:'linear-gradient(135deg,#0a1a2a,#102035)',emoji:'⭐',text:'انتي نجمتي',color:'#90c8f0'},
+  {bg:'linear-gradient(135deg,#1a0a10,#2a1015)',emoji:'❤️',text:'قلبي ليكي',color:'#f09090'},
+  {bg:'linear-gradient(135deg,#0a1a0a,#102010)',emoji:'🌹',text:'زي الوردة جميلة',color:'#a0e0a0'},
+  {bg:'linear-gradient(135deg,#1a1020,#251530)',emoji:'✨',text:'بحبك يا روحي',color:'#c0a0f0'},
+  {bg:'linear-gradient(135deg,#201008,#301810)',emoji:'☀️',text:'انتي نوري',color:'#f0d090'},
+];
+
+function buildPolaroidWall(){
+  const scene=document.getElementById('scene6');
+
+  // Hanging strings
+  const strY=[22,48]; // percent from top
+  strY.forEach((y,i)=>{
+    const s=document.createElement('div'); s.className='s6-string';
+    s.style.cssText=`top:${y}%;left:2%;right:2%;animation:string-hang .8s ease ${i*.3}s forwards;transform:scaleX(0)`;
+    scene.appendChild(s);
+  });
+
+  // Polaroids placed in 2 rows of 3
+  const positions=[
+    {top:15,left:5,rot:-4,row:0},{top:13,left:35,rot:3,row:0},{top:16,left:65,rot:-2,row:0},
+    {top:44,left:8,rot:2,row:1},{top:42,left:38,rot:-5,row:1},{top:45,left:62,rot:3,row:1},
+  ];
+
+  polaroidData.forEach((pd,i)=>{
+    const delay=1500+i*1400;
+    setTimeout(()=>{
+      const p=document.createElement('div'); p.className='polaroid';
+      const pos=positions[i];
+      p.style.cssText=`top:${pos.top}%;left:${pos.left}%;--rot:${pos.rot}deg;animation:pin-drop .7s cubic-bezier(.34,1.56,.64,1) forwards;`;
+
+      const tape=document.createElement('div'); tape.className='tape-strip';
+      const img=document.createElement('div'); img.className='polaroid-img';
+      const inner=document.createElement('div'); inner.className='polaroid-inner';
+      inner.style.cssText=`background:${pd.bg};width:100%;height:100%;border-radius:2px;animation:polaroid-develop 2s ease forwards;`;
+      const em=document.createElement('div'); em.textContent=pd.emoji;
+      em.style.cssText=`font-size:clamp(1.8rem,5vw,3rem);`;
+      const cap=document.createElement('div'); cap.className='polaroid-caption';
+      cap.textContent=pd.text; cap.style.color=pd.color;
+
+      inner.appendChild(em); inner.appendChild(cap);
+      img.appendChild(inner); p.appendChild(tape); p.appendChild(img);
+      scene.appendChild(p);
+      playCosmosNote(400+i*80);
+    },delay);
+  });
+}
+
+function runScene6(){
+  buildPolaroidWall();
+
+  setTimeout(()=>{
+    document.getElementById('s6c-main').textContent='ذكريات من القلب';
+    document.getElementById('s6c-sub').textContent='~ كل لحظة معاكي بتفضل ~';
+    document.getElementById('s6-caption').classList.add('show');
+  },2000);
+
+  setTimeout(()=>{
+    document.getElementById('s6-caption').classList.remove('show');
+    setTimeout(()=>{
+      document.getElementById('s6c-main').textContent='مش هنسى ولا لحظة';
+      document.getElementById('s6c-sub').textContent='لأنك انتي حياتي';
+      document.getElementById('s6-caption').classList.add('show');
+    },800);
+  },13000);
+
+  setTimeout(()=>{
+    playArpeggio();
+    const s6=document.getElementById('scene6');
+    document.getElementById('s6-caption').classList.remove('show');
+    s6.style.transition='opacity 1.8s ease'; s6.style.opacity='0';
+    setTimeout(()=>{ s6.style.display='none'; goScene7(); },1900);
+  },20000);
+}
+
+function goScene6(){
+  document.getElementById('scene6').classList.add('active');
+  setTimeout(runScene6,600);
+}
+
+/* ══════════════════════════════════════
+   SCENE 7 — DEEP OCEAN
+   The camera dives deep underwater. It's 
+   dark and vast. Bioluminescent jellyfish
+   drift past. Tiny bubbles rise. Fish swim
+   through beams of filtered light. Then from
+   the ocean floor, a glowing Arabic message
+   pulses up through the deep blue darkness.
+══════════════════════════════════════ */
+const ocv=document.getElementById('ocean-canvas'), oc=ocv.getContext('2d');
+let OW,OH,s7on=false;
+function rsO(){OW=ocv.width=ocv.offsetWidth;OH=ocv.height=ocv.offsetHeight;}
+
+// Bioluminescent particle field
+class BioParticle{
+  constructor(){this.reset();}
+  reset(){
+    this.x=Math.random()*OW; this.y=Math.random()*OH;
+    this.r=Math.random()*2+.5;
+    this.phase=Math.random()*Math.PI*2;
+    this.speed=Math.random()*.015+.005;
+    this.hue=Math.random()>0.5?180+Math.random()*40:260+Math.random()*40;
+    this.drift=(Math.random()-.5)*.3;
+    this.riseSpeed=Math.random()*.2+.05;
+  }
+  update(){this.phase+=this.speed;this.x+=this.drift;this.y-=this.riseSpeed;if(this.y<-10||this.x<-10||this.x>OW+10)this.reset();}
+  draw(){
+    const a=.2+Math.sin(this.phase)*.25;
+    const grd=oc.createRadialGradient(this.x,this.y,0,this.x,this.y,this.r*6);
+    grd.addColorStop(0,`hsla(${this.hue},100%,70%,${a})`);
+    grd.addColorStop(1,'transparent');
+    oc.fillStyle=grd; oc.beginPath(); oc.arc(this.x,this.y,this.r*6,0,Math.PI*2); oc.fill();
+    oc.fillStyle=`hsla(${this.hue},100%,85%,${a+.3})`; 
+    oc.beginPath(); oc.arc(this.x,this.y,this.r,0,Math.PI*2); oc.fill();
+  }
+}
+
+class OceanBubble{
+  constructor(){this.reset(true);}
+  reset(init){
+    this.x=Math.random()*OW; this.y=init?Math.random()*OH:OH+5;
+    this.r=Math.random()*4+2; this.speed=Math.random()*1.2+.4;
+    this.wobble=Math.random()*Math.PI*2; this.wobbleSpeed=Math.random()*.04+.01;
+    this.opacity=Math.random()*.4+.1;
+  }
+  update(){this.y-=this.speed;this.wobble+=this.wobbleSpeed;this.x+=Math.sin(this.wobble)*.5;if(this.y<-10)this.reset(false);}
+  draw(){
+    oc.save(); oc.globalAlpha=this.opacity;
+    oc.strokeStyle=`rgba(100,200,255,.5)`; oc.lineWidth=.8;
+    oc.beginPath(); oc.arc(this.x,this.y,this.r,0,Math.PI*2); oc.stroke();
+    // Highlight
+    oc.fillStyle=`rgba(200,240,255,.15)`;
+    oc.beginPath(); oc.arc(this.x-this.r*.3,this.y-this.r*.3,this.r*.4,0,Math.PI*2); oc.fill();
+    oc.restore();
+  }
+}
+
+// Jellyfish built on canvas
+class Jellyfish{
+  constructor(x,y,size,hue){
+    this.x=x; this.y=y; this.size=size; this.hue=hue;
+    this.phase=Math.random()*Math.PI*2; this.driftX=(Math.random()-.5)*.3;
+  }
+  update(){this.phase+=.018;this.y+=Math.sin(this.phase)*.4;this.x+=this.driftX;}
+  draw(){
+    const s=this.size, cx=this.x, cy=this.y;
+    // Bell
+    const bg=oc.createRadialGradient(cx,cy-s*.2,s*.1,cx,cy,s);
+    bg.addColorStop(0,`hsla(${this.hue},80%,70%,.45)`);
+    bg.addColorStop(.6,`hsla(${this.hue},70%,50%,.25)`);
+    bg.addColorStop(1,'transparent');
+    oc.fillStyle=bg; oc.beginPath();
+    oc.ellipse(cx,cy,s,s*.65,0,Math.PI,0); oc.fill();
+    // Pulsing inner
+    const pulse=1+Math.sin(this.phase*2)*.08;
+    oc.save(); oc.globalAlpha=.2;
+    oc.fillStyle=`hsla(${this.hue+20},90%,80%,.8)`;
+    oc.beginPath(); oc.ellipse(cx,cy-s*.1,s*.5*pulse,s*.35*pulse,0,Math.PI,0); oc.fill();
+    oc.restore();
+    // Tentacles
+    for(let i=0;i<8;i++){
+      const tx=cx+(i-3.5)*(s*.22);
+      const wave=Math.sin(this.phase+i*.5)*s*.3;
+      const tg=oc.createLinearGradient(tx,cy,tx+wave,cy+s*1.6);
+      tg.addColorStop(0,`hsla(${this.hue},80%,65%,.35)`);
+      tg.addColorStop(1,'transparent');
+      oc.strokeStyle=tg; oc.lineWidth=1.2;
+      oc.beginPath(); oc.moveTo(tx,cy);
+      oc.bezierCurveTo(tx+wave*.3,cy+s*.4,tx+wave*.7,cy+s*.9,tx+wave,cy+s*1.6);
+      oc.stroke();
+    }
+  }
+}
+
+// Light rays from above
+function drawOceanRays(ts){
+  oc.save(); oc.globalAlpha=.04;
+  for(let i=0;i<5;i++){
+    const rx=OW*(.1+i*.2)+Math.sin(ts*.0004+i)*(OW*.05);
+    const spread=OW*.08+i*OW*.02;
+    const rg=oc.createLinearGradient(rx,0,rx,OH*.7);
+    rg.addColorStop(0,'rgba(40,160,255,.5)'); rg.addColorStop(1,'transparent');
+    oc.fillStyle=rg; oc.beginPath();
+    oc.moveTo(rx-spread,0); oc.lineTo(rx+spread,0);
+    oc.lineTo(rx+spread*.4,OH*.7); oc.lineTo(rx-spread*.4,OH*.7);
+    oc.closePath(); oc.fill();
+  }
+  oc.restore();
+}
+
+let bioParts=[], oceanBubbles=[], jellies=[], oceanAF=null;
+function animateOcean(ts){
+  if(!s7on) return;
+  oc.clearRect(0,0,OW,OH);
+  // Deep ocean bg
+  const obg=oc.createLinearGradient(0,0,0,OH);
+  obg.addColorStop(0,'rgba(0,8,20,1)'); obg.addColorStop(.4,'rgba(0,15,35,1)'); obg.addColorStop(1,'rgba(0,5,12,1)');
+  oc.fillStyle=obg; oc.fillRect(0,0,OW,OH);
+  drawOceanRays(ts);
+  bioParts.forEach(p=>{p.update();p.draw();});
+  oceanBubbles.forEach(b=>{b.update();b.draw();});
+  jellies.forEach(j=>{j.update();j.draw();});
+  // Occasional fish swimming through
+  oceanAF=requestAnimationFrame(animateOcean);
+}
+
+function spawnOceanFish(){
+  if(!s7on) return;
+  const f=document.createElement('div'); f.className='swim-fish';
+  const fromLeft=Math.random()>.5;
+  const y=10+Math.random()*70;
+  const dur=6+Math.random()*5;
+  const delay=Math.random()*2;
+  f.textContent=['🐠','🐡','🦑','🐟'][Math.floor(Math.random()*4)];
+  f.style.cssText=`top:${y}%;animation:${fromLeft?'fish-swim2':'fish-swim'} ${dur}s ${delay}s linear forwards;`;
+  document.getElementById('scene7').appendChild(f);
+  setTimeout(()=>f.remove(),(dur+delay)*1000+200);
+}
+
+function runScene7(){
+  rsO(); window.addEventListener('resize',rsO);
+  s7on=true;
+  for(let i=0;i<180;i++) bioParts.push(new BioParticle());
+  for(let i=0;i<40;i++) oceanBubbles.push(new OceanBubble());
+  // Jellyfish scattered around
+  const jhues=[280,180,200,160,300];
+  [[OW*.15,OH*.25],[OW*.8,OH*.18],[OW*.5,OH*.35],[OW*.25,OH*.55],[OW*.7,OH*.5]].forEach(([x,y],i)=>{
+    jellies.push(new Jellyfish(x,y,Math.min(OW,OH)*(0.05+i*.012),jhues[i]));
+  });
+  requestAnimationFrame(animateOcean);
+
+  // Fish swim through
+  [2000,4500,7000,9500,13000,16000].forEach(t=>setTimeout(spawnOceanFish,t));
+
+  // Sound — underwater feel
+  if(AC){
+    const t=AC.currentTime;
+    [220,164.81,130.81].forEach((f,i)=>{
+      const o=AC.createOscillator(), g=AC.createGain(), fl=AC.createBiquadFilter();
+      o.type='sine'; o.frequency.value=f; fl.type='lowpass'; fl.frequency.value=400;
+      g.gain.setValueAtTime(0.001,t+i*.5); g.gain.linearRampToValueAtTime(0.055,t+i*.5+3);
+      o.connect(fl); fl.connect(g); g.connect(AC.destination); o.start(t+i*.5);
+      setTimeout(()=>{g.gain.linearRampToValueAtTime(0.001,AC.currentTime+3);},17000);
+    });
+  }
+
+  // Caption
+  setTimeout(()=>{
+    document.getElementById('s7c-main').textContent='حتى في أعماق البحر';
+    document.getElementById('s7c-sub').textContent='~ اسمك بيضوي في الظلام ~';
+    document.getElementById('s7-caption').classList.add('show');
+  },2000);
+
+  // Reveal deep text message
+  setTimeout(()=>{
+    document.getElementById('s7-deep-text').classList.add('show');
+    playArpeggio();
+  },7000);
+
+  setTimeout(()=>{
+    document.getElementById('s7-caption').classList.remove('show');
+    setTimeout(()=>{
+      document.getElementById('s7c-main').textContent='والأعماق بتسمع قلبي';
+      document.getElementById('s7c-sub').textContent='بيقول بحبك';
+      document.getElementById('s7-caption').classList.add('show');
+    },800);
+  },13000);
+
+  setTimeout(()=>{
+    s7on=false; if(oceanAF) cancelAnimationFrame(oceanAF);
+    playArpeggio();
+    const s7=document.getElementById('scene7');
+    document.getElementById('s7-caption').classList.remove('show');
+    s7.style.transition='opacity 1.8s ease'; s7.style.opacity='0';
+    setTimeout(()=>{ s7.style.display='none'; goScene8(); },1900);
+  },21000);
+}
+
+function goScene7(){
+  document.getElementById('scene7').classList.add('active');
+  setTimeout(runScene7,600);
+}
+
+/* ══════════════════════════════════════
+   SCENE 8 — THE LAST PAGE OF A BOOK
+   A warm candlelit room. An old book lies
+   open. The right page is blank. Then ink
+   begins writing itself — line by line — a
+   handwritten love letter to Suhaila. A wax
+   seal stamps itself. A pressed flower 
+   appears. The most intimate scene of all.
+══════════════════════════════════════ */
+function playInkSound(){
+  if(!AC) return;
+  // Soft scratching pen sound
+  const buf=AC.createBuffer(1,AC.sampleRate*.12,AC.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(AC.sampleRate*.04));
+  const src=AC.createBufferSource(), hpf=AC.createBiquadFilter(), g=AC.createGain();
+  src.buffer=buf; hpf.type='highpass'; hpf.frequency.value=3000; g.gain.value=0.04;
+  src.connect(hpf); hpf.connect(g); g.connect(AC.destination); src.start();
+}
+function playSealStamp(){
+  if(!AC) return;
+  const t=AC.currentTime;
+  [120,80,60].forEach((f,i)=>{
+    const o=AC.createOscillator(), g=AC.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(f,t+i*.03); o.frequency.exponentialRampToValueAtTime(f*.4,t+i*.03+.15);
+    g.gain.setValueAtTime(0.18,t+i*.03); g.gain.exponentialRampToValueAtTime(0.001,t+i*.03+.3);
+    o.connect(g); g.connect(AC.destination); o.start(t+i*.03); o.stop(t+i*.03+.4);
+  });
+}
+
+function runScene8(){
+  // Candle light ambient
+  if(AC){
+    const t=AC.currentTime;
+    [261.63,329.63,196].forEach((f,i)=>{
+      const o=AC.createOscillator(), g=AC.createGain();
+      o.type='sine'; o.frequency.value=f; o.detune.value=(Math.random()-.5)*5;
+      g.gain.setValueAtTime(0.001,t+i*2); g.gain.linearRampToValueAtTime(0.03,t+i*2+2);
+      o.connect(g); g.connect(AC.destination); o.start(t+i*2);
+      setTimeout(()=>{g.gain.linearRampToValueAtTime(0.001,AC.currentTime+3);},19000);
+    });
+  }
+
+  // Caption
+  setTimeout(()=>{
+    document.getElementById('s8c-main').textContent='وكتبتلك على آخر صفحة';
+    document.getElementById('s8c-sub').textContent='~ بحبك يا سهيلة ~';
+    document.getElementById('s8-caption').classList.add('show');
+  },1500);
+
+  // Write the date
+  setTimeout(()=>{ document.getElementById('s8-date').style.opacity='1'; playInkSound(); },2500);
+  // Salutation
+  setTimeout(()=>{ document.getElementById('s8-salutation').style.opacity='1'; playInkSound(); },3800);
+
+  // Write lines with ink animation
+  const lines=['il1','il2','il3','il4','il5','il6'];
+  lines.forEach((id,i)=>{
+    setTimeout(()=>{
+      const el=document.getElementById(id);
+      el.classList.add('written');
+      playInkSound();
+      if(i%2===0) playCosmosNote(440+i*40);
+    },5000+i*1500);
+  });
+
+  // Signature
+  setTimeout(()=>{ document.getElementById('s8-signature').style.opacity='1'; playInkSound(); playArpeggio(); },15000);
+
+  // Pressed flower appears
+  setTimeout(()=>{ document.getElementById('s8-pressed-flower').style.opacity='1'; },16500);
+
+  // Wax seal stamps
+  setTimeout(()=>{
+    const seal=document.getElementById('s8-seal');
+    seal.style.opacity='1';
+    seal.style.animationPlayState='running';
+    playSealStamp();
+  },17500);
+
+  // Caption change
+  setTimeout(()=>{
+    document.getElementById('s8-caption').classList.remove('show');
+    setTimeout(()=>{
+      document.getElementById('s8c-main').textContent='رسالة من القلب';
+      document.getElementById('s8c-sub').textContent='للأبد يا روحي';
+      document.getElementById('s8-caption').classList.add('show');
+    },800);
+  },14000);
+
+  // Transition to finale
+  setTimeout(()=>{
+    playArpeggio();
+    const s8=document.getElementById('scene8');
+    document.getElementById('s8-caption').classList.remove('show');
+    s8.style.transition='opacity 2s ease'; s8.style.opacity='0';
+    setTimeout(()=>{ s8.style.display='none'; showFinale(); },2100);
+  },22000);
+}
+
+function goScene8(){
+  document.getElementById('scene8').classList.add('active');
+  setTimeout(runScene8,600);
+}
+
+/* ══════════════════════════
+   FINALE
+══════════════════════════ */
+function showFinale(){
+  document.getElementById('finale').classList.add('show');
+  setTimeout(()=>{
+    const el=document.getElementById('fin-iloveyou');
+    el.classList.add('pop');
+    playArpeggio();
+  },2800);
+}
+
+/* ══════════════════════════
+   BOOT
+══════════════════════════ */
+document.getElementById('start-screen').addEventListener('click',()=>{
+  document.getElementById('start-screen').classList.add('hidden');
+  initAudio();
+  setTimeout(()=>{
+    document.getElementById('content').classList.add('visible');
+    typing=true;
+    setTimeout(type,1000);
+  },1500);
+});
+</script>
+</body>
+</html>
